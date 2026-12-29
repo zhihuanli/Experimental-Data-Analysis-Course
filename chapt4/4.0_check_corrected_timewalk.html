@@ -3,7 +3,7 @@
 <html lang="zh-CN">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>检查 time-walk 修正</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>检查 time-walk 修正</title><script defer="" src="../assets/jsroot/7.11.0/build/jsroot.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -8476,24 +8476,7 @@ Core.unzipJSON(255824,'WkwIUD4BUOcDeAHsvXtzXEW2t/lVCMf5YyZCKFT3KitiIoyBpuelgeBys
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911307();
 </script>
@@ -8564,24 +8547,7 @@ Core.unzipJSON(151085,'WkwI3nMALU4CeAHt3XtzXEWW7/23Qjjmj+4JoaO6V9knJgIMHPoZbtGGb
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911484();
 </script>
@@ -8602,24 +8568,7 @@ Core.unzipJSON(26445,'WkwIZiUATWcAeAHtnfuTE1d2gP8Vaio/7KZkRf3ullKpwmCCEwyUwWsIcb
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911487();
 </script>
@@ -8686,24 +8635,7 @@ Core.unzipJSON(396697,'WkwImz0CmQ0GeAHsvWlvHFeWrvtXBKE/nAPIBHPOJD/JU7vvddmGh7bUQ
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911680();
 </script>
@@ -8754,24 +8686,7 @@ Core.unzipJSON(155617,'WkwIiH8A4V8CeAHs3XtzVEeW7/234iDmj54JoaO6V0knTgTGZtzP8S0ae
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911876();
 </script>
@@ -8792,24 +8707,7 @@ Core.unzipJSON(26898,'WkwIgSYAEmkAeAHtnftzG8eRgP8VFSs/JCkah33vAldXJUvWyXeypLLkWI
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353911879();
 </script>
@@ -8896,24 +8794,7 @@ Core.unzipJSON(25209,'WkwIlyMAeWIAeAHVnW1zG0d2qP+Ki8mH3CqahcHLAEN8kiVr5VzZVll2JM
 });
 
       }
-      const servers = ['/static/', 'https://root.cern/js/7.11.0/', 'https://jsroot.gsi.de/7.11.0/'],
-            path = 'build/jsroot';
-      if (typeof JSROOT !== 'undefined')
-         execCode(JSROOT);
-      else if (typeof requirejs !== 'undefined') {
-         servers.forEach((s,i) => { servers[i] = s + path; });
-         requirejs.config({ paths: { 'jsroot' : servers } })(['jsroot'],  execCode);
-      } else {
-         const config = document.getElementById('jupyter-config-data');
-         if (config)
-            servers[0] = (JSON.parse(config.innerHTML || '{}')?.baseUrl || '/') + 'static/';
-         else
-            servers.shift();
-         function loadJsroot() {
-            return !servers.length ? 0 : import(servers.shift() + path + '.js').catch(loadJsroot).then(() => execCode(JSROOT));
-         }
-         loadJsroot();
-      }
+      document.addEventListener('DOMContentLoaded', () => execCode(window.JSROOT), {once: true});
    }
    process_root_plot_1789353915568();
 </script>

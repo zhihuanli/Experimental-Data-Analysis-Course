@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>3.4_DSSD_FB_correlation_I_DSSD1</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>3.4_DSSD_FB_correlation_I_DSSD1</title><script defer="" src="../assets/jsroot/7.11.0/build/jsroot.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -8031,47 +8031,7 @@ function display_root_plot_1775987757755(Core) {
    Core.draw("root_plot_1775987757755", obj, "");
 }
 
-function script_load_root_plot_1775987757755(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987757755(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987757755(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987757755(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987757755(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987757755('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987757755").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987757755(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8186,47 +8146,7 @@ function display_root_plot_1775987759202(Core) {
    Core.draw("root_plot_1775987759202", obj, "");
 }
 
-function script_load_root_plot_1775987759202(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987759202(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987759202(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987759202(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987759202(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987759202('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987759202").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987759202(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8279,47 +8199,7 @@ function display_root_plot_1775987760184(Core) {
    Core.draw("root_plot_1775987760184", obj, "");
 }
 
-function script_load_root_plot_1775987760184(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987760184(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987760184(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987760184(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987760184(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987760184('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987760184").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987760184(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8377,47 +8257,7 @@ function display_root_plot_1775987761188(Core) {
    Core.draw("root_plot_1775987761188", obj, "");
 }
 
-function script_load_root_plot_1775987761188(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987761188(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987761188(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987761188(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987761188(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987761188('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987761188").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987761188(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8469,47 +8309,7 @@ function display_root_plot_1775987761625(Core) {
    Core.draw("root_plot_1775987761625", obj, "");
 }
 
-function script_load_root_plot_1775987761625(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987761625(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987761625(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987761625(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987761625(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987761625('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987761625").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987761625(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8586,47 +8386,7 @@ function display_root_plot_1775987762050(Core) {
    Core.draw("root_plot_1775987762050", obj, "");
 }
 
-function script_load_root_plot_1775987762050(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987762050(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987762050(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987762050(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987762050(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987762050('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987762050").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987762050(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8687,47 +8447,7 @@ function display_root_plot_1775987763028(Core) {
    Core.draw("root_plot_1775987763028", obj, "");
 }
 
-function script_load_root_plot_1775987763028(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987763028(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987763028(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987763028(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987763028(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987763028('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987763028").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987763028(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8830,47 +8550,7 @@ function display_root_plot_1775987763973(Core) {
    Core.draw("root_plot_1775987763973", obj, "");
 }
 
-function script_load_root_plot_1775987763973(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987763973(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987763973(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987763973(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987763973(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987763973('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987763973").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987763973(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -9292,47 +8972,7 @@ function display_root_plot_1775987766691(Core) {
    Core.draw("root_plot_1775987766691", obj, "");
 }
 
-function script_load_root_plot_1775987766691(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1775987766691(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1775987766691(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1775987766691(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1775987766691(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1775987766691('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1775987766691").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1775987766691(window.JSROOT), {once: true});
 </script>
 </div>
 </div>

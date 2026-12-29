@@ -6,6 +6,7 @@ import subprocess,json,re,base64,zlib
 import nbformat
 from bs4 import BeautifulSoup
 from lecture_editor import ROOT,PAGES
+from course_jsroot import BUNDLE, web_plot_script
 
 errors=[]
 # Website 4.7 is intentionally a Geant4 project outline, not a runnable notebook.
@@ -52,7 +53,8 @@ for rel in pages:
                     bundle=BeautifulSoup(markup,'html.parser')
                     expected.extend(n['id'] for n in bundle.select('[id^="root_plot_"]'))
                     for script in bundle.find_all('script'):
-                        assert any(script.get_text().strip()==s.get_text().strip()
+                        expected_script=web_plot_script(script.get_text()).strip()
+                        assert any(expected_script==s.get_text().strip()
                                    for s in cell.find_all('script')),(rel,'native script differs')
                     if output.output_type=='stream':
                         plain=re.sub(r'\x1b\[[0-9;]*m','',output.text).replace('\r\n','\n').replace('\r','\n').strip()
@@ -65,7 +67,14 @@ for rel in pages:
             assert any(c.cell_type=='code' and re.search(r'^%jsroot\s+on\s*$',c.source,re.M)
                        for c in nb.cells),(rel,'JSROOT not enabled')
             assert nb.metadata.kernelspec.name=='root',(rel,'ROOT kernel')
-        figures=len(soup.select('[id^="root_plot_"]'))
+        plots=soup.select('[id^="root_plot_"]')
+        figures=len(plots)
+        if plots:
+            local=ROOT / BUNDLE
+            loaders=[s for s in soup.select('head script[src]')
+                     if (path.parent / s['src']).resolve()==local.resolve()]
+            assert local.is_file() and len(loaders)==1 and loaders[0].has_attr('defer'), (rel,'local JSROOT loader')
+            assert not any(p.find_parent('details') for p in plots), (rel,'plot inside folded code')
         identifiers=[p['id'] for p in soup.select('[id^="root_plot_"]')]
         assert len(set(identifiers))==len(identifiers),(rel,'duplicate JSROOT plot IDs')
         print(rel, 'cells',len(nb.cells),'native JSROOT outputs',figures)

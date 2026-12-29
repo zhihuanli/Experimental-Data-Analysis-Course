@@ -10,6 +10,7 @@ from nbclient import NotebookClient
 from nbconvert import HTMLExporter
 from bs4 import BeautifulSoup
 from lecture_editor import ROOT, PAGES
+from course_jsroot import use_course_jsroot
 
 number=int(sys.argv[1]); path=ROOT/PAGES[number]
 render_only='--render-only' in sys.argv
@@ -95,6 +96,7 @@ for cell in nb.cells:
         if caption:
             root=soup.find(id='cell-id='+cell.id)
             fold_block(root.select_one(selector),caption,kind)
+use_course_jsroot(soup, path, ROOT)
 path.write_text(str(soup))
 plots=sum('text/html' in o.get('data',{}) and 'root_plot_' in o.data['text/html']
           for c in nb.cells for o in c.get('outputs',[]))

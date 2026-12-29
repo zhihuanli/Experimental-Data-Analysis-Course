@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>invariant_mass</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>invariant_mass</title><script defer="" src="../assets/jsroot/7.11.0/build/jsroot.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7882,7 +7882,7 @@ $$</p>
 <p>Now the invariant mass of the pair $e+f$ clusters around the mass of the resonance $R$.
 This is the physical reason invariant-mass spectra are so useful: they distinguish smooth phase-space production from the production of an actual intermediate state.</p>
 <p><img align="center" alt="图片名称" src="./two_body_decay.png" width="800"/></p>
-<p><img align="center" alt="图片名称" src="./invariant_mass.png" width="500"/></p>
+<p><img align="center" alt="图片名称" src="../chapt7/invariant_mass.png" width="500"/></p>
 <hr/>
 <h2 id="Missing-Mass">Missing Mass<a class="anchor-link" href="#Missing-Mass">¶</a></h2><p>Missing mass is used when not all final-state particles are detected.</p>
 <p>If the initial-state four-momentum is known and only part of the final state is measured, the missing four-momentum is defined as</p>
@@ -8058,47 +8058,7 @@ function display_root_plot_1777680017333(Core) {
    Core.draw("root_plot_1777680017333", obj, "");
 }
 
-function script_load_root_plot_1777680017333(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1777680017333(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1777680017333(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1777680017333(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1777680017333(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1777680017333('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1777680017333").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1777680017333(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8271,47 +8231,7 @@ function display_root_plot_1777680018716(Core) {
    Core.draw("root_plot_1777680018716", obj, "");
 }
 
-function script_load_root_plot_1777680018716(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1777680018716(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1777680018716(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1777680018716(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1777680018716(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1777680018716('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1777680018716").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1777680018716(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8509,47 +8429,7 @@ function display_root_plot_1777680020231(Core) {
    Core.draw("root_plot_1777680020231", obj, "");
 }
 
-function script_load_root_plot_1777680020231(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1777680020231(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1777680020231(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1777680020231(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1777680020231(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1777680020231('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1777680020231").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1777680020231(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
@@ -8586,47 +8466,7 @@ function display_root_plot_1777680020432(Core) {
    Core.draw("root_plot_1777680020432", obj, "");
 }
 
-function script_load_root_plot_1777680020432(src, on_error) {
-    let script = document.createElement('script');
-    script.src = src;
-    script.onload = function() { display_root_plot_1777680020432(JSROOT); };
-    script.onerror = function() { script.remove(); on_error(); };
-    document.head.appendChild(script);
-}
-
-if (typeof requirejs !== 'undefined') {
-
-    // We are in jupyter notebooks, use require.js which should be configured already
-    requirejs.config({
-       paths: { 'JSRootCore' : [ 'build/jsroot', 'https://root.cern/js/7.8.2/build/jsroot', 'https://jsroot.gsi.de/7.8.2/build/jsroot' ] }
-    })(['JSRootCore'],  function(Core) {
-       display_root_plot_1777680020432(Core);
-    });
-
-} else if (typeof JSROOT !== 'undefined') {
-
-   // JSROOT already loaded, just use it
-   display_root_plot_1777680020432(JSROOT);
-
-} else {
-
-    // We are in jupyterlab without require.js, directly loading jsroot
-    // Jupyterlab might be installed in a different base_url so we need to know it.
-    try {
-        var base_url = JSON.parse(document.getElementById('jupyter-config-data').innerHTML).baseUrl;
-    } catch(_) {
-        var base_url = '/';
-    }
-
-    // Try loading a local version of requirejs and fallback to cdn if not possible.
-    script_load_root_plot_1777680020432(base_url + 'static/build/jsroot.js', function(){
-        console.error('Fail to load JSROOT locally, please check your jupyter_notebook_config.py file');
-        script_load_root_plot_1777680020432('https://root.cern/js/7.8.2/build/jsroot.js', function(){
-            document.getElementById("root_plot_1777680020432").innerHTML = "Failed to load JSROOT";
-        });
-    });
-}
-
+document.addEventListener('DOMContentLoaded', () => display_root_plot_1777680020432(window.JSROOT), {once: true});
 </script>
 </div>
 </div>
