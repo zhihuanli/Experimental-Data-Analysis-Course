@@ -7806,14 +7806,7 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1>2.4 编译执行：分开数据读取与分析代码</h1>
 <p>这一节保留 2.3 的 tracking 算法。区别是把它从 MakeClass 生成的文件中移到 <code>ana</code> 类。以后 branch 变化需要重新生成 reader 时，物理分析代码仍保留在自己的文件中。</p>
-<h2>1. 文件与继承关系</h2><p>本例位于 <code>code/compile2</code>。<code>tracking.h/C</code> 由 MakeClass 生成，负责读取 branch；<code>ana.h/ana.cpp</code> 是用户分析代码。<code>main.cpp</code> 仍负责打开文件和保存结果。</p><pre><code class="language-cpp">class ana : public tracking {
-public:
-    TTree *fOutTree;
-    ana(TTree *input, TTree *output)
-        : tracking(input), fOutTree(output) {}
-    void Analysis();
-    // xx、yy、tx 等计算变量及方法声明见完整 ana.h
-};</code></pre><p><code>: tracking(input)</code> 调用基类构造函数，绑定输入树；<code>fOutTree(output)</code> 保存输出树指针。<code>Analysis()</code> 中的 <code>GetEntry</code>、径迹拟合和 <code>Fill</code> 与上一节相同，不需要再复制一遍学习。</p><h3>初始化列表的含义</h3><p>构造函数冒号后的 <code>tracking(input)</code> 调用基类构造函数，让基类绑定输入 Branch；<code>fOutTree(output)</code> 直接初始化成员指针。它们在构造函数的大括号执行前完成。</p><p>初始化与先构造后赋值并不相同。对类对象，初始化列表可避免先默认构造再赋值；对未显式初始化的基本类型，不应把其未确定的值描述为“系统分配的随机数”。</p>
+<h2>1. 文件与继承关系</h2><p>本例位于 <code>code/compile2</code>。<code>tracking.h/C</code> 由 MakeClass 生成，负责读取 branch；<code>ana.h/ana.cpp</code> 是用户分析代码。<code>main.cpp</code> 仍负责打开文件和保存结果。</p><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ana.h　声明继承自 tracking 的分析类</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">class ana : public tracking {&#10;public:&#10;    TTree *fOutTree;&#10;    ana(TTree *input, TTree *output)&#10;        : tracking(input), fOutTree(output) {}&#10;    void Analysis();&#10;    // xx、yy、tx 等计算变量及方法声明见完整 ana.h&#10;};</code></pre></div></details><p><code>: tracking(input)</code> 调用基类构造函数，绑定输入树；<code>fOutTree(output)</code> 保存输出树指针。<code>Analysis()</code> 中的 <code>GetEntry</code>、径迹拟合和 <code>Fill</code> 与上一节相同，不需要再复制一遍学习。</p><h3>初始化列表的含义</h3><p>构造函数冒号后的 <code>tracking(input)</code> 调用基类构造函数，让基类绑定输入 Branch；<code>fOutTree(output)</code> 直接初始化成员指针。它们在构造函数的大括号执行前完成。</p><p>初始化与先构造后赋值并不相同。对类对象，初始化列表可避免先默认构造再赋值；对未显式初始化的基本类型，不应把其未确定的值描述为“系统分配的随机数”。</p>
 <h3>保留自动生成的读取层</h3><p>以后 TTree 结构变化时，重新生成 tracking 的读取成员，物理分析仍放在 ana 中。<code>ana::Analysis()</code> 使用继承来的 <code>GetEntry</code>、Branch 变量和输入树指针，输出树则由 main 创建并传入。这样可以检查数据读取的改动是否影响分析，而不必把两部分代码混在一起重写。</p>
 </div>
 </div>
@@ -7837,51 +7830,7 @@ public:
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2>2. 主程序：参数、文件、分析调用</h2><p><code>argc</code> 是参数个数，<code>argv[1]</code> 是 run 号。没有提供目录时，输入在章目录，输出在本例程序目录。下面代码与实际 main.cpp 一致；读取失败时返回非零值，供批处理脚本判断。</p><pre><code class="language-cpp">#include &lt;TFile.h&gt;
-#include &lt;TTree.h&gt;
-#include &lt;TString.h&gt;
-#include &lt;cstdlib&gt;
-#include &lt;iostream&gt;
-#include "ana.h"
-
-<p>int main(int argc, char** argv) {
-if (argc!=2 &amp;&amp; argc!=4) {
-std::cerr &lt;&lt; "Usage: ./tracking run [input_dir output_dir]\n";
-return 1;
-}
-char* end = nullptr;
-long parsed = std::strtol(argv[1], &amp;end, 10);
-if (end==argv[1] || <em>end!='\0' || parsed&lt;0 || parsed&gt;999999) {
-std::cerr &lt;&lt; "Invalid run number: " &lt;&lt; argv[1] &lt;&lt; '\n';
-return 1;
-}
-int run = int(parsed);
-const char</em> inputDir = argc==4 ? argv[2] : "../..";
-const char* outputDir = argc==4 ? argv[3] : ".";
-TString inputName = Form("%s/f8ppac%03d.root",inputDir,run);
-TString outputName = Form("%s/out%03d.root",outputDir,run);
-TFile* input = TFile::Open(inputName);
-if (!input || input-&gt;IsZombie()) {
-std::cerr &lt;&lt; "Cannot open " &lt;&lt; inputName &lt;&lt; '\n';
-delete input;
-return 1;
-}
-TTree* tin = input-&gt;Get&lt;TTree&gt;("tree");
-if (!tin) {
-std::cerr &lt;&lt; "Missing tree in " &lt;&lt; inputName &lt;&lt; '\n';
-delete input;
-return 1;
-}
-TFile output(outputName,"RECREATE");
-if (output.IsZombie()) return 1;
-TTree* tout = new TTree("tree","PPAC tracking");
-{
-ana analysis(tin,tout);
-analysis.Analysis();</p>
-<pre><code>    std::cout &amp;lt;&amp;lt; "Input=" &amp;lt;&amp;lt; tin-&amp;gt;GetEntries() &amp;lt;&amp;lt; ", output=" &amp;lt;&amp;lt; tout-&amp;gt;GetEntries() &amp;lt;&amp;lt; '\n';
-    output.Write();
-} // MakeClass 基类析构时释放输入文件；不再重复 delete input。
-return 0;</code></pre>
+<h2>2. 主程序：参数、文件、分析调用</h2><p><code>argc</code> 是参数个数，<code>argv[1]</code> 是 run 号。没有提供目录时，输入在章目录，输出在本例程序目录。下面代码与实际 main.cpp 一致；读取失败时返回非零值，供批处理脚本判断。</p><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">main.cpp　打开输入树并调用 ana</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">#include &lt;TFile.h&gt;&#10;#include &lt;TTree.h&gt;&#10;#include &lt;TString.h&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;iostream&gt;&#10;#include "ana.h"&#10;&#10;int main(int argc, char** argv) {&#10;    if (argc!=2 &amp;&amp; argc!=4) {&#10;        std::cerr &lt;&lt; "Usage: ./tracking run [input_dir output_dir]\n";&#10;        return 1;&#10;    }&#10;    char* end = nullptr;&#10;    long parsed = std::strtol(argv[1], &amp;end, 10);&#10;    if (end==argv[1] || *end!='\0' || parsed&lt;0 || parsed&gt;999999) {&#10;        std::cerr &lt;&lt; "Invalid run number: " &lt;&lt; argv[1] &lt;&lt; '\n';&#10;        return 1;&#10;    }&#10;    int run = int(parsed);&#10;    const char* inputDir = argc==4 ? argv[2] : "../..";&#10;    const char* outputDir = argc==4 ? argv[3] : ".";&#10;    TString inputName = Form("%s/f8ppac%03d.root",inputDir,run);&#10;    TString outputName = Form("%s/out%03d.root",outputDir,run);&#10;    TFile* input = TFile::Open(inputName);&#10;    if (!input || input-&gt;IsZombie()) {&#10;        std::cerr &lt;&lt; "Cannot open " &lt;&lt; inputName &lt;&lt; '\n';&#10;        delete input;&#10;        return 1;&#10;    }&#10;    TTree* tin = input-&gt;Get&lt;TTree&gt;("tree");&#10;    if (!tin) {&#10;        std::cerr &lt;&lt; "Missing tree in " &lt;&lt; inputName &lt;&lt; '\n';&#10;        delete input;&#10;        return 1;&#10;    }&#10;    TFile output(outputName,"RECREATE");&#10;    if (output.IsZombie()) return 1;&#10;    TTree* tout = new TTree("tree","PPAC tracking");&#10;    {&#10;        ana analysis(tin,tout);&#10;        analysis.Analysis();&#10;&#10;        std::cout &lt;&lt; "Input=" &lt;&lt; tin-&gt;GetEntries() &lt;&lt; ", output=" &lt;&lt; tout-&gt;GetEntries() &lt;&lt; '\n';&#10;        output.Write();&#10;    } // MakeClass 基类析构时释放输入文件；不再重复 delete input。&#10;    return 0;&#10;}</code></pre></div></details>
 <p>}</p></code></pre>
 </div>
 </div>
@@ -7892,18 +7841,7 @@ return 0;</code></pre>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2>3. Makefile：编译与链接</h2><pre><code class="language-cpp">CXX = c++
-CPPFLAGS = -Iinclude $(shell root-config --cflags)
-CXXFLAGS = -O2 -Wall
-LDLIBS = $(shell root-config --libs)
-SOURCES = main.cpp $(wildcard src/*.cpp src/*.C)
-HEADERS = $(wildcard include/*.h)
-
-<p>all: tracking</p>
-<p>tracking: $(SOURCES) $(HEADERS)
-$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDLIBS) -o $@</p>
-<p>clean:
-rm -f tracking</p></code></pre><p><code>root-config --cflags</code> 提供 ROOT 头文件及编译选项，<code>--libs</code> 提供链接库。包含头文件解决声明问题，链接解决函数实现问题，两者不能互相替代。修改源码后重新执行 <code>make</code>；编译失败先看第一条 error。</p>
+<h2>3. Makefile：编译与链接</h2><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">Makefile　编译生成类和分析类</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">CXX = c++&#10;CPPFLAGS = -Iinclude $(shell root-config --cflags)&#10;CXXFLAGS = -O2 -Wall&#10;LDLIBS = $(shell root-config --libs)&#10;SOURCES = main.cpp $(wildcard src/*.cpp src/*.C)&#10;HEADERS = $(wildcard include/*.h)&#10;&#10;all: tracking&#10;&#10;tracking: $(SOURCES) $(HEADERS)&#10;&#9;$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDLIBS) -o $@&#10;&#10;clean:&#10;&#9;rm -f tracking</code></pre></div></details><p><code>root-config --cflags</code> 提供 ROOT 头文件及编译选项，<code>--libs</code> 提供链接库。包含头文件解决声明问题，链接解决函数实现问题，两者不能互相替代。修改源码后重新执行 <code>make</code>；编译失败先看第一条 error。</p>
 </div>
 </div>
 </div>

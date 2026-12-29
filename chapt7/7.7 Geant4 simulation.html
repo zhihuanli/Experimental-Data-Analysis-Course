@@ -7872,7 +7872,7 @@ $$
 <p>文献中侧向望远镜中心角约为 $30.8^\circ$ 和 $68.5^\circ$，距靶约 170 mm。$T_{1x}$ 包含 50 μm W1 与 300 μm BB7 两层 DSSD，$T_{2x}$ 的 DSSD 为 65 μm BB7；二者均有后续探测器。这里的 $T_1,T_2$ 只表示两类侧向位置，不应误认为完整实验只有两个侧向模块。</p>
 <hr/>
 <h2 id="4-%E7%A8%8B%E5%BA%8F%E7%BB%93%E6%9E%84">4 程序结构<a class="anchor-link" href="#4-%E7%A8%8B%E5%BA%8F%E7%BB%93%E6%9E%84">¶</a></h2><p>建议程序按如下结构组织：</p>
-<div class="highlight"><pre><span></span>project/
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">Geant4 工程目录与源文件</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span>project/
 ├── CMakeLists.txt
 ├── include/
 │   ├── DetectorConstruction.hh
@@ -7892,11 +7892,11 @@ $$
 └── data/
     ├── beam_ppac.root
     └── mass.txt
-</pre></div>
+</pre></div></div></details>
 <p>其中，<code>DetectorConstruction.cc</code> 负责材料和几何；<code>PrimaryGeneratorAction.cc</code> 负责束流抽样、反应点抽样和反应学生成；<code>PhysicsList.cc</code> 负责输运过程；<code>SensitiveDetector.cc</code> 负责记录 step 级 hit；<code>EventAction.cc</code> 负责从 hit 整理出实验事件；<code>RunAction.cc</code> 负责整轮运行开始和结束时的文件处理。</p>
 <hr/>
 <h2 id="5-DetectorConstruction.cc%EF%BC%9A%E6%9D%90%E6%96%99%E4%B8%8E%E5%87%A0%E4%BD%95%E7%9A%84%E5%AE%9E%E7%8E%B0">5 <code>DetectorConstruction.cc</code>：材料与几何的实现<a class="anchor-link" href="#5-DetectorConstruction.cc%EF%BC%9A%E6%9D%90%E6%96%99%E4%B8%8E%E5%87%A0%E4%BD%95%E7%9A%84%E5%AE%9E%E7%8E%B0">¶</a></h2><h3 id="1.-%E6%9D%90%E6%96%99%E5%AE%9A%E4%B9%89">1. 材料定义<a class="anchor-link" href="#1.-%E6%9D%90%E6%96%99%E5%AE%9A%E4%B9%89">¶</a></h3><p>在 <code>DetectorConstruction.cc</code> 中，首先定义世界体、硅和 CsI 材料。常用材料可直接由 <code>G4NistManager</code> 获取。对于 $(\mathrm{CH}_2)_n$ 靶，则定义自定义材料：</p>
-<div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">nist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">G4NistManager</span><span class="o">::</span><span class="n">Instance</span><span class="p">();</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">用 G4NistManager 定义材料</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">nist</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">G4NistManager</span><span class="o">::</span><span class="n">Instance</span><span class="p">();</span>
 
 <span class="k">auto</span><span class="w"> </span><span class="n">worldMat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nist</span><span class="o">-&gt;</span><span class="n">FindOrBuildMaterial</span><span class="p">(</span><span class="s">"G4_Galactic"</span><span class="p">);</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">Si</span><span class="w">       </span><span class="o">=</span><span class="w"> </span><span class="n">nist</span><span class="o">-&gt;</span><span class="n">FindOrBuildMaterial</span><span class="p">(</span><span class="s">"G4_Si"</span><span class="p">);</span>
@@ -7909,9 +7909,9 @@ $$
 <span class="k">auto</span><span class="w"> </span><span class="n">CH2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">G4Material</span><span class="p">(</span><span class="s">"Polyethylene_CH2"</span><span class="p">,</span><span class="w"> </span><span class="n">density</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
 <span class="n">CH2</span><span class="o">-&gt;</span><span class="n">AddElement</span><span class="p">(</span><span class="n">C</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 <span class="n">CH2</span><span class="o">-&gt;</span><span class="n">AddElement</span><span class="p">(</span><span class="n">H</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="2.-%E9%9D%B6%E7%9A%84%E5%AE%9A%E4%B9%89">2. 靶的定义<a class="anchor-link" href="#2.-%E9%9D%B6%E7%9A%84%E5%AE%9A%E4%B9%89">¶</a></h3><p>靶应定义为一个薄片几何体，其厚度取实验实际靶厚。靶厚不仅影响 Geant4 中粒子的输运，也影响 <code>PrimaryGeneratorAction</code> 中反应点 $z$ 的抽样，因此这两个部分必须保持一致。</p>
-<div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">targetXY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">设置靶的尺寸、材料和位置</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">targetXY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
 <span class="n">G4double</span><span class="w"> </span><span class="n">targetThickness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">100.0</span><span class="o">*</span><span class="n">um</span><span class="p">;</span><span class="w">   </span><span class="c1">// 改为实际靶厚</span>
 
 <span class="k">auto</span><span class="w"> </span><span class="n">solidTarget</span><span class="w"> </span><span class="o">=</span>
@@ -7930,9 +7930,9 @@ $$
 <span class="w">                  </span><span class="n">logicWorld</span><span class="p">,</span>
 <span class="w">                  </span><span class="nb">false</span><span class="p">,</span>
 <span class="w">                  </span><span class="mi">0</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="3.-$T_0$-%E7%9A%84%E5%AE%9A%E4%B9%89">3. $T_0$ 的定义<a class="anchor-link" href="#3.-$T_0$-%E7%9A%84%E5%AE%9A%E4%B9%89">¶</a></h3><p>BB7 探测器可先定义为整块硅片，然后在 hit 整理阶段再由局域坐标映射为 strip 编号。这样做比把每一条 strip 都建成独立几何体更简洁，也更适合本节后续的数据整理方式。</p>
-<div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">bb7XY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">构建 T₀ 望远镜的各探测层</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">bb7XY</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
 <span class="n">G4double</span><span class="w"> </span><span class="n">bb7Thickness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1000.0</span><span class="o">*</span><span class="n">um</span><span class="p">;</span>
 
 <span class="k">auto</span><span class="w"> </span><span class="n">solidBB7</span><span class="w"> </span><span class="o">=</span>
@@ -7956,9 +7956,9 @@ $$
 <span class="w">                      </span><span class="nb">false</span><span class="p">,</span>
 <span class="w">                      </span><span class="n">i</span><span class="p">);</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="4.-$T_1$%E3%80%81$T_2$-%E7%9A%84%E5%AE%9A%E4%B9%89">4. $T_1$、$T_2$ 的定义<a class="anchor-link" href="#4.-$T_1$%E3%80%81$T_2$-%E7%9A%84%E5%AE%9A%E4%B9%89">¶</a></h3><p>侧向望远镜的中心方向由几何角度确定。对于 $T_1$，其中心位置可写为</p>
-<div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">170.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">设置 T₁、T₂ 望远镜的角度与距离</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">G4double</span><span class="w"> </span><span class="n">R</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">170.0</span><span class="o">*</span><span class="n">mm</span><span class="p">;</span>
 <span class="n">G4double</span><span class="w"> </span><span class="n">thetaT1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">30.8</span><span class="o">*</span><span class="n">deg</span><span class="p">;</span>
 
 <span class="n">G4ThreeVector</span><span class="w"> </span><span class="nf">posT1</span><span class="p">(</span><span class="n">R</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">thetaT1</span><span class="p">),</span>
@@ -7967,11 +7967,11 @@ $$
 
 <span class="k">auto</span><span class="w"> </span><span class="n">rotT1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">G4RotationMatrix</span><span class="p">();</span>
 <span class="n">rotT1</span><span class="o">-&gt;</span><span class="n">rotateY</span><span class="p">(</span><span class="n">thetaT1</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <p>对于 $T_2$，将角度改为 <code>68.5*deg</code> 即可。DSSD、SSD 和 CsI 依次沿望远镜法向方向排布。</p>
 <hr/>
 <h2 id="6-PrimaryGeneratorAction.cc%EF%BC%9A%E6%9D%9F%E6%B5%81%E3%80%81%E5%8F%8D%E5%BA%94%E7%82%B9%E4%B8%8E%E5%8F%8D%E5%BA%94%E5%AD%A6%E7%94%9F%E6%88%90">6 <code>PrimaryGeneratorAction.cc</code>：束流、反应点与反应学生成<a class="anchor-link" href="#6-PrimaryGeneratorAction.cc%EF%BC%9A%E6%9D%9F%E6%B5%81%E3%80%81%E5%8F%8D%E5%BA%94%E7%82%B9%E4%B8%8E%E5%8F%8D%E5%BA%94%E5%AD%A6%E7%94%9F%E6%88%90">¶</a></h2><h3 id="1.-%E6%9D%9F%E6%B5%81%E8%BE%93%E5%85%A5">1. 束流输入<a class="anchor-link" href="#1.-%E6%9D%9F%E6%B5%81%E8%BE%93%E5%85%A5">¶</a></h3><p>束流信息从 <code>beam_ppac.root</code> 中读取。<code>PrimaryGeneratorAction.hh</code> 中应保存输入文件与输入树，并建立对应的 branch address。</p>
-<div class="highlight"><pre><code class="language-cpp">#include "TFile.h"
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">定义束流数据文件与分支变量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><code class="language-cpp">#include "TFile.h"
 #include "TTree.h"
 #include &lt;stdexcept&gt;
 
@@ -7991,9 +7991,9 @@ private:
                     double&amp; tx, double&amp; ty,
                     double&amp; ekin);
 };
-</code></pre></div>
+</code></pre></div></div></details>
 <p>构造函数中读取束流树：</p>
-<div class="highlight"><pre><code class="language-cpp">fBeamFile = TFile::Open("data/beam_ppac.root");
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">打开束流树并绑定位置和方向分支</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><code class="language-cpp">fBeamFile = TFile::Open("data/beam_ppac.root");
 if (!fBeamFile || fBeamFile-&gt;IsZombie())
     throw std::runtime_error("Cannot open data/beam_ppac.root");
 fBeamTree = fBeamFile-&gt;Get&lt;TTree&gt;("beam");
@@ -8006,9 +8006,9 @@ fBeamTree-&gt;SetBranchAddress("tx", &amp;btx);
 fBeamTree-&gt;SetBranchAddress("ty", &amp;bty);
 
 nBeamEntries = fBeamTree-&gt;GetEntries();
-</code></pre></div>
+</code></pre></div></div></details>
 <p>逐事件读取同一条束流记录，位置乘以单位 mm，能量沿用本练习的 Gaussian 输入：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">PrimaryGeneratorAction::SampleBeam</span><span class="p">(</span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SampleBeam　从束流数据中抽取一条记录</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">PrimaryGeneratorAction::SampleBeam</span><span class="p">(</span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span>
 <span class="w">                                        </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">,</span>
 <span class="w">                                        </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tx</span><span class="p">,</span>
 <span class="w">                                        </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ty</span><span class="p">,</span>
@@ -8029,7 +8029,7 @@ nBeamEntries = fBeamTree-&gt;GetEntries();
 
 <span class="w">    </span><span class="n">ekin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">G4RandGauss</span><span class="o">::</span><span class="n">shoot</span><span class="p">(</span><span class="n">mean</span><span class="p">,</span><span class="w"> </span><span class="n">sigma</span><span class="p">);</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>其中，<code>tx</code> 和 <code>ty</code> 用小角近似理解为
 $$
@@ -8045,7 +8045,7 @@ $$
 E_{\mathrm{reaction}} = E_{\mathrm{in}} - \left(\frac{dE}{dx}\right)\ell_{\mathrm{in}} .
 $$</p>
 <p>下面用 <code>G4EmCalculator</code> 查询已初始化物理表中的平均阻止本领，作薄靶的一步近似；若沿路径能量变化明显，应分段更新 $dE/dx$ 或实际输运入射束流。这段估计不产生能量歧离。若入射束流已被 Geant4 跟踪到反应点，就直接使用该处动能，不再重复扣除这段能损。</p>
-<div class="highlight"><pre><span></span><span class="n">G4EmCalculator</span><span class="w"> </span><span class="n">emCal</span><span class="p">;</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">用 G4EmCalculator 计算反应点处的束流能量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">G4EmCalculator</span><span class="w"> </span><span class="n">emCal</span><span class="p">;</span>
 
 <span class="k">auto</span><span class="w"> </span><span class="n">ionTable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">G4IonTable</span><span class="o">::</span><span class="n">GetIonTable</span><span class="p">();</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">C14</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ionTable</span><span class="o">-&gt;</span><span class="n">GetIon</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mf">0.0</span><span class="p">);</span>
@@ -8057,7 +8057,7 @@ $$</p>
 <span class="w">    </span><span class="p">(</span><span class="n">zVertex</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">targetThickness</span><span class="o">/</span><span class="mf">2.0</span><span class="p">)</span><span class="o">/</span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">thetaBeam</span><span class="p">);</span>
 
 <span class="kt">double</span><span class="w"> </span><span class="n">Ereac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ein</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">dedx</span><span class="o">*</span><span class="n">path</span><span class="p">;</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="3.-%E7%AC%AC%E4%B8%80%E6%AD%A5%E5%8F%8D%E5%BA%94%E7%9A%84%E8%BF%90%E5%8A%A8%E5%AD%A6">3. 第一步反应的运动学<a class="anchor-link" href="#3.-%E7%AC%AC%E4%B8%80%E6%AD%A5%E5%8F%8D%E5%BA%94%E7%9A%84%E8%BF%90%E5%8A%A8%E5%AD%A6">¶</a></h3><p>第一步反应为
 $$
 {}^{14}\mathrm C + p \rightarrow {}^{14}\mathrm C^\ast + p .
@@ -8071,7 +8071,7 @@ $$
 p_a=\sqrt{E_a^2-m_a^2} .
 $$</p>
 <p>程序中可写为</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">EaTot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ereac</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m14C</span><span class="p">;</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">由入射能量计算初态运动学量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">EaTot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ereac</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">m14C</span><span class="p">;</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">pa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">EaTot</span><span class="o">*</span><span class="n">EaTot</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">m14C</span><span class="o">*</span><span class="n">m14C</span><span class="p">);</span>
 
 <span class="n">G4ThreeVector</span><span class="w"> </span><span class="nf">beamDir</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">ty</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0</span><span class="p">);</span>
@@ -8080,7 +8080,7 @@ $$</p>
 <span class="c1">// 以下质量、动能和动量统一用 Geant4 能量单位。</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m14C</span><span class="o">*</span><span class="n">m14C</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mp</span><span class="o">*</span><span class="n">mp</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">2.0</span><span class="o">*</span><span class="n">mp</span><span class="o">*</span><span class="n">EaTot</span><span class="p">;</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">sqrtS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>设 Mandelstam 变量为 $s$，则质心系中末态动量大小为
 $$
@@ -8088,7 +8088,7 @@ p^\ast =
 \frac{\sqrt{[s-(m_b+m_B)^2][s-(m_b-m_B)^2]}}{2\sqrt{s}} .
 $$</p>
 <p>程序中为</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">mC14star</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m14C</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ex</span><span class="p">;</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">由 ¹⁴C 激发能确定末态运动学量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">mC14star</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m14C</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ex</span><span class="p">;</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">mOutP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mp</span><span class="p">;</span>
 
 <span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sqrtS</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">mC14star</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mOutP</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span><span class="w"> </span><span class="c1">// 此候选事件不允许</span>
@@ -8096,14 +8096,14 @@ $$</p>
 <span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">((</span><span class="n">s</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="n">mC14star</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mOutP</span><span class="p">,</span><span class="mi">2</span><span class="p">))</span><span class="w"> </span><span class="o">*</span>
 <span class="w">              </span><span class="p">(</span><span class="n">s</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">pow</span><span class="p">(</span><span class="n">mC14star</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mOutP</span><span class="p">,</span><span class="mi">2</span><span class="p">)))</span>
 <span class="w">    </span><span class="o">/</span><span class="p">(</span><span class="mf">2.0</span><span class="o">*</span><span class="n">sqrtS</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>散射角采用经验分布抽样。实现时可以用接受拒绝法。若抽样函数权重取
 $$
 w(\theta^\ast)=\sin\theta^\ast\exp\!\left(-\frac{\theta^\ast}{\alpha}\right),
 $$
 则程序可写为</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">SampleThetaCM</span><span class="p">()</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SampleThetaCM　抽取质心系散射角</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">SampleThetaCM</span><span class="p">()</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">alpha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">53.0</span><span class="o">*</span><span class="n">deg</span><span class="p">;</span>
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="nb">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
@@ -8112,10 +8112,10 @@ $$
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">G4RandFlat</span><span class="o">::</span><span class="n">shoot</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">w</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">theta</span><span class="p">;</span><span class="w"> </span><span class="c1">// w &lt;= 1</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>随后对 $\phi^\ast$ 取均匀分布：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">theta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SampleThetaCM</span><span class="p">();</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">构造末态四动量并变换到实验室系</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">theta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SampleThetaCM</span><span class="p">();</span>
 <span class="kt">double</span><span class="w"> </span><span class="n">phi</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">G4RandFlat</span><span class="o">::</span><span class="n">shoot</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span><span class="w"> </span><span class="n">twopi</span><span class="p">);</span>
 
 <span class="n">CLHEP</span><span class="o">::</span><span class="n">Hep3Vector</span><span class="w"> </span><span class="nf">pStarVec</span><span class="p">(</span><span class="n">pcm</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">cos</span><span class="p">(</span><span class="n">phi</span><span class="p">),</span>
@@ -8131,7 +8131,7 @@ $$
 <span class="n">G4ThreeVector</span><span class="w"> </span><span class="n">betaCM</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pa</span><span class="o">*</span><span class="n">beamDir</span><span class="o">/</span><span class="p">(</span><span class="n">EaTot</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mp</span><span class="p">);</span>
 <span class="n">starCM</span><span class="p">.</span><span class="n">boost</span><span class="p">(</span><span class="n">betaCM</span><span class="p">);</span>
 <span class="n">recoilCM</span><span class="p">.</span><span class="n">boost</span><span class="p">(</span><span class="n">betaCM</span><span class="p">);</span><span class="w"> </span><span class="c1">// 两者现在均在实验室系</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <h3 id="4.-%E6%BF%80%E5%8F%91%E6%80%81%E4%B8%8E-sequential-decay">4. 激发态与 sequential decay<a class="anchor-link" href="#4.-%E6%BF%80%E5%8F%91%E6%80%81%E4%B8%8E-sequential-decay">¶</a></h3><p>本节中，$^{14}\mathrm C^\ast$ 的激发态与 $^{10}\mathrm{Be}$ 的末态分支仍按 4.4 的方式处理。若某核处于激发态，则其参与运动学的质量应写为
 $$
@@ -8139,7 +8139,7 @@ m^\ast = m_{\rm gs}+E_x .
 $$
 在程序中，建议保留一组 <code>Be10Branch</code> 与 <code>C14Level</code> 结构体，先抽取 $^{10}\mathrm{Be}$ 分支，再抽取相应的 $^{14}\mathrm C^\ast$ 激发能，然后直接调用 4.4 中已经建立的 sequential two-body decay 逻辑，生成末态 $p$、$\alpha$ 和 $^{10}\mathrm{Be}$ 的四动量。</p>
 <p>因此，<code>PrimaryGeneratorAction.cc</code> 中应至少包含以下函数：</p>
-<div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">SampleBeam</span><span class="p">(</span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">,</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">声明束流抽样和衰变计算的接口</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">SampleBeam</span><span class="p">(</span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">y</span><span class="p">,</span>
 <span class="w">                </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ty</span><span class="p">,</span>
 <span class="w">                </span><span class="kt">double</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ekin</span><span class="p">);</span>
 
@@ -8149,9 +8149,9 @@ $$
 <span class="kt">double</span><span class="w"> </span><span class="nf">SampleEx10Be</span><span class="p">(...);</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="nf">GenerateReactionKinematics</span><span class="p">(...);</span>
-</pre></div>
+</pre></div></div></details>
 <p>最后，将生成出的末态粒子转换为 Geant4 primary，并挂到同一个 <code>G4PrimaryVertex</code> 上：</p>
-<div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">vertex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">G4PrimaryVertex</span><span class="p">(</span><span class="n">G4ThreeVector</span><span class="p">(</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="n">vz</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">创建反应顶点与初级粒子</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="k">auto</span><span class="w"> </span><span class="n">vertex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">G4PrimaryVertex</span><span class="p">(</span><span class="n">G4ThreeVector</span><span class="p">(</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="n">vz</span><span class="p">),</span><span class="w"> </span><span class="mf">0.0</span><span class="p">);</span>
 
 <span class="k">auto</span><span class="w"> </span><span class="n">pDef</span><span class="w">     </span><span class="o">=</span><span class="w"> </span><span class="n">G4Proton</span><span class="o">::</span><span class="n">Definition</span><span class="p">();</span>
 <span class="k">auto</span><span class="w"> </span><span class="n">alphaDef</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">G4Alpha</span><span class="o">::</span><span class="n">Definition</span><span class="p">();</span>
@@ -8166,7 +8166,7 @@ $$
 <span class="n">vertex</span><span class="o">-&gt;</span><span class="n">SetPrimary</span><span class="p">(</span><span class="n">bePrim</span><span class="p">);</span>
 
 <span class="n">event</span><span class="o">-&gt;</span><span class="n">AddPrimaryVertex</span><span class="p">(</span><span class="n">vertex</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <p>上述分量是实验室系的动量，单位需与 Geant4 一致。若复用 4.4 的 GeV 数值，先乘 <code>GeV</code>；不要将 ROOT 中裸数值的 GeV 当成 Geant4 的 MeV。生成器与输运粒子还应采用一致的核质量。若生成器已让 $^{10}\mathrm{Be}^*$ 退激，则交给 Geant4 的是基态 Be，并按模拟范围决定是否输运同时生成的 γ；不能再让同一 Be 重复退激。</p>
 <p>出射粒子从反应点向外的能损由 Geant4 处理，不再手工重复扣除。完整真值守恒检查仍要包含生成的 γ，即使分析中不测量它。</p>
 <hr/>
@@ -8187,7 +8187,7 @@ $$
 <p>探测器编号 <code>detID</code>，层编号 <code>layerID</code>，能量沉积 <code>edep</code>，粒子编号 <code>trackID</code>，粒子种类 <code>pdg</code>，全局位置 <code>posGlobal</code>，局域位置 <code>posLocal</code>，条带编号 <code>stripX</code>、<code>stripY</code>，以及 step 前后动能 <code>preKinE</code>、<code>postKinE</code>。</p>
 <p>在 <code>ConstructSDandField()</code> 中创建并注册 <code>SiSD</code>，将它关联到硅的 logical volume；在 <code>SiSD::Initialize()</code> 中为每个事件创建并登记 <code>hitsCollection</code>。这样有沉积的 step 才会调用下面的 <code>ProcessHits()</code>，且不同事件不会共用上一事件的 hit。接口见 <a href="https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Detector/hit.html">Geant4：Hits</a>。</p>
 <p>实现时，先读取该 step 的总能量沉积；若 <code>edep&lt;=0</code> 则返回。下面将沉积位置近似取为 step 中点，并转换到探测器局域坐标：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="n">G4bool</span><span class="w"> </span><span class="nf">SiSD::ProcessHits</span><span class="p">(</span><span class="n">G4Step</span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">,</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SiSD::ProcessHits　读取步长内的能量沉积并记录击中信息</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">G4bool</span><span class="w"> </span><span class="nf">SiSD::ProcessHits</span><span class="p">(</span><span class="n">G4Step</span><span class="o">*</span><span class="w"> </span><span class="n">step</span><span class="p">,</span>
 <span class="w">                         </span><span class="n">G4TouchableHistory</span><span class="o">*</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">edep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">step</span><span class="o">-&gt;</span><span class="n">GetTotalEnergyDeposit</span><span class="p">();</span>
@@ -8221,13 +8221,13 @@ $$
 <span class="w">    </span><span class="n">hitsCollection</span><span class="o">-&gt;</span><span class="n">insert</span><span class="p">(</span><span class="n">hit</span><span class="p">);</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>这段条带映射把一个 step 的全部沉积归到中点所在条带。它适用于 step 横向长度远小于条带宽度的近似；跨越多个条带时应细分沉积或使用条带几何，否则会误计多重性。电荷共享属于后续读出模型，不由这个整数编号自动产生。</p>
 <hr/>
 <h2 id="9-EventAction.cc%EF%BC%9A%E4%BB%8E-hit-%E5%88%B0%E5%AE%9E%E9%AA%8C%E4%BA%8B%E4%BB%B6">9 <code>EventAction.cc</code>：从 hit 到实验事件<a class="anchor-link" href="#9-EventAction.cc%EF%BC%9A%E4%BB%8E-hit-%E5%88%B0%E5%AE%9E%E9%AA%8C%E4%BA%8B%E4%BB%B6">¶</a></h2><p>EventAction 先把局域位置映射到条带，再合并同一通道的多个 step，最后施加一次读出分辨与阈值。为便于理解，下面先说明通道合并的目标，再给出位置到条带的关系。</p>
 <h3 id="1.-%E9%80%9A%E9%81%93%E5%90%88%E5%B9%B6">1. 通道合并<a class="anchor-link" href="#1.-%E9%80%9A%E9%81%93%E5%90%88%E5%B9%B6">¶</a></h3><p>由于同一粒子在同一条带、同一层中可能产生多个 Geant4 step，因此不能把每个 step 都视为一个独立读出。应按探测器、层号和条带号进行聚合。可以定义</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ChannelID</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ChannelID　用探测器、层和条号标识通道</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ChannelID</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">detID</span><span class="p">,</span><span class="w"> </span><span class="n">layerID</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">side</span><span class="p">;</span><span class="w">   </span><span class="c1">// 0: front, 1: back</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">strip</span><span class="p">;</span><span class="w">  </span><span class="c1">// 本面条带号</span>
@@ -8236,10 +8236,10 @@ $$
 <span class="w">             </span><span class="o">&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">tie</span><span class="p">(</span><span class="n">other</span><span class="p">.</span><span class="n">detID</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">layerID</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">side</span><span class="p">,</span><span class="w"> </span><span class="n">other</span><span class="p">.</span><span class="n">strip</span><span class="p">);</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="p">};</span><span class="w"> </span><span class="c1">// 需要 #include &lt;tuple&gt; 和 &lt;map&gt;</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>随后用 <code>std::map&lt;ChannelID,double&gt;</code> 或 <code>std::map&lt;ChannelID,ChannelSignal&gt;</code> 对能量沉积进行累加：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">ChannelID</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">edepMap</span><span class="p">;</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">按通道累加能量沉积</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">ChannelID</span><span class="p">,</span><span class="w"> </span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">edepMap</span><span class="p">;</span>
 <span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">hit</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">hits</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// stripX/Y 已由局域坐标得到，先确认在 [0,31] 内。</span>
 <span class="w">    </span><span class="n">ChannelID</span><span class="w"> </span><span class="n">front</span><span class="p">{</span><span class="n">hit</span><span class="o">-&gt;</span><span class="n">detID</span><span class="p">,</span><span class="w"> </span><span class="n">hit</span><span class="o">-&gt;</span><span class="n">layerID</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">hit</span><span class="o">-&gt;</span><span class="n">stripX</span><span class="p">};</span>
@@ -8248,10 +8248,10 @@ $$
 <span class="w">    </span><span class="n">edepMap</span><span class="p">[</span><span class="n">back</span><span class="p">]</span><span class="w">  </span><span class="o">+=</span><span class="w"> </span><span class="n">hit</span><span class="o">-&gt;</span><span class="n">edep</span><span class="p">;</span>
 <span class="p">}</span>
 <span class="c1">// 两面是同一次沉积的两套读出；求粒子能量时不能把 front+back 相加。</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>DSSD 是两面各一组条带读出，不是 <code>stripX,stripY</code> 定义的逐像素读出。上例在两面分别累加同一能量沉积。<code>std::tie</code> 只是按四个编号排序，供 <code>std::map</code> 区分通道；它不做任何物理选择。若还需记录通道时间与位置，可保存：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ChannelSignal</span><span class="w"> </span><span class="p">{</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ChannelSignal　保存通道的能量与时间</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ChannelSignal</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">edep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">time</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e99</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
@@ -8259,7 +8259,7 @@ $$
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
 <span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">nSteps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">// 累加的 step 数，不是触发条带数或粒子数</span>
 <span class="p">};</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <h3 id="2.-strip-%E6%98%A0%E5%B0%84">2. strip 映射<a class="anchor-link" href="#2.-strip-%E6%98%A0%E5%B0%84">¶</a></h3><p>Geant4 中的 hit 位置是连续量，而实验读出是离散的 strip 编号。因此在 <code>EventAction</code> 中，需要将局域坐标映射为 strip 号，并在需要时再换算成 strip 中心位置。</p>
 <p>对于 BB7，条带间距为
@@ -8274,7 +8274,7 @@ $$
 y_{\mathrm{strip}}=-32\ \mathrm{mm}+\left(n_y+\frac12\right)p .
 $$</p>
 <p>程序可写为</p>
-<div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">GetStripCenterX</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">stripX</span><span class="p">)</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">由条号计算条中心坐标</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">GetStripCenterX</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">stripX</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">G4double</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64.0</span><span class="o">*</span><span class="n">mm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">32.0</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">-32.0</span><span class="o">*</span><span class="n">mm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">stripX</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="o">*</span><span class="n">pitch</span><span class="p">;</span>
@@ -8285,10 +8285,10 @@ $$</p>
 <span class="w">    </span><span class="n">G4double</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">64.0</span><span class="o">*</span><span class="n">mm</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">32.0</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">-32.0</span><span class="o">*</span><span class="n">mm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">stripY</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.5</span><span class="p">)</span><span class="o">*</span><span class="n">pitch</span><span class="p">;</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="3.-%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E4%B8%8E-threshold">3. 能量分辨与 threshold<a class="anchor-link" href="#3.-%E8%83%BD%E9%87%8F%E5%88%86%E8%BE%A8%E4%B8%8E-threshold">¶</a></h3><p>实验读出中，DSSD、SSD 和 CsI 的能量测量都具有有限分辨；同时，电子学读出还存在触发阈值。因此，在通道合并之后，应对每个通道施加能量展宽和 threshold。</p>
 <p>下面的 30 keV 和 2% 是读出模型的演示参数，不是实测标定；<code>kDSSD/kSSD/kCsI</code> 是应用程序定义的探测器类型。CsI 的真实光输出可能依赖粒子种类，不能普遍用沉积能量的固定比例描述：</p>
-<div class="highlight"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">SmearEnergy</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">detType</span><span class="p">)</span>
+<div class="highlight"><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SmearEnergy　加入能量分辨</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="nf">SmearEnergy</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">detType</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">sigma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0</span><span class="p">;</span>
 
@@ -8301,7 +8301,7 @@ $$</p>
 
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">G4RandGauss</span><span class="o">::</span><span class="n">shoot</span><span class="p">(</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">sigma</span><span class="p">);</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 </div>
 <p>然后在写入事件之前施加阈值：</p>
 <div class="highlight"><pre><span></span><span class="kt">double</span><span class="w"> </span><span class="n">threshold</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.2</span><span class="o">*</span><span class="n">MeV</span><span class="p">;</span>
@@ -8319,7 +8319,7 @@ $$</p>
 <p>这些量将在后续 ROOT 输出与离线分析中直接使用，因此应在 <code>EventAction.cc</code> 中完成整理。</p>
 <hr/>
 <h2 id="10-main.cc%E3%80%81%E7%BC%96%E8%AF%91%E4%B8%8E%E8%BF%90%E8%A1%8C">10 <code>main.cc</code>、编译与运行<a class="anchor-link" href="#10-main.cc%E3%80%81%E7%BC%96%E8%AF%91%E4%B8%8E%E8%BF%90%E8%A1%8C">¶</a></h2><p>主程序中，将各个用户类依次挂到 <code>RunManager</code> 上：</p>
-<div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">main.cc　初始化 Geant4 并执行运行宏</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">runManager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">G4RunManager</span><span class="p">;</span>
 
@@ -8342,9 +8342,9 @@ $$</p>
 <span class="w">    </span><span class="k">delete</span><span class="w"> </span><span class="n">runManager</span><span class="p">;</span>
 <span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 <p><code>CMakeLists.txt</code> 可写为</p>
-<div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.16</span><span class="p">)</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">CMakeLists.txt　配置 Geant4 和 ROOT 编译环境</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.16</span><span class="p">)</span>
 <span class="nb">project</span><span class="p">(</span><span class="s">g4sim</span><span class="p">)</span>
 
 <span class="nb">find_package</span><span class="p">(</span><span class="s">Geant4</span><span class="w"> </span><span class="s">REQUIRED</span><span class="w"> </span><span class="s">ui_all</span><span class="w"> </span><span class="s">vis_all</span><span class="p">)</span>
@@ -8359,7 +8359,7 @@ $$</p>
 
 <span class="nb">add_executable</span><span class="p">(</span><span class="s">g4sim</span><span class="w"> </span><span class="o">${</span><span class="nv">SOURCES</span><span class="o">}</span><span class="w"> </span><span class="o">${</span><span class="nv">HEADERS</span><span class="o">}</span><span class="p">)</span>
 <span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">g4sim</span><span class="w"> </span><span class="o">${</span><span class="nv">Geant4_LIBRARIES</span><span class="o">}</span><span class="w"> </span><span class="o">${</span><span class="nv">ROOT_LIBRARIES</span><span class="o">}</span><span class="p">)</span>
-</pre></div>
+</pre></div></div></details>
 <p>编译过程为</p>
 <div class="highlight"><pre><code class="language-bash"># 以下命令均在工程根目录运行
 cmake -S . -B build
@@ -8376,7 +8376,7 @@ cmake --build build -j4
 <h2 id="11-RunAction.cc-%E4%B8%8E-ROOT-%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA">11 <code>RunAction.cc</code> 与 ROOT 文件输出<a class="anchor-link" href="#11-RunAction.cc-%E4%B8%8E-ROOT-%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA">¶</a></h2><p>Geant4 事件在 <code>EventAction.cc</code> 中已经被整理为实验事件级量。接下来的任务，是将这些量写入 ROOT 文件，供后续离线分析直接读取。这里不输出 step 级原始信息，而输出与实验分析兼容的事件树。</p>
 <p>程序中可将 ROOT 文件的创建、树的建立和分支定义集中在一个单独的类中，例如 <code>RootIO</code>，再由 <code>RunAction</code> 在每一轮运行开始和结束时负责打开、写入和关闭文件。</p>
 <p><code>RunAction.cc</code> 的基本结构可写为</p>
-<div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">RunAction::BeginOfRunAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">G4Run</span><span class="o">*</span><span class="p">)</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">RunAction　开始和结束一次 run 时管理输出</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">RunAction::BeginOfRunAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">G4Run</span><span class="o">*</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">RootIO</span><span class="o">::</span><span class="n">Instance</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">OpenFile</span><span class="p">(</span><span class="s">"g4sim.root"</span><span class="p">);</span>
 <span class="p">}</span>
@@ -8386,7 +8386,7 @@ cmake --build build -j4
 <span class="w">    </span><span class="n">RootIO</span><span class="o">::</span><span class="n">Instance</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">Write</span><span class="p">();</span>
 <span class="w">    </span><span class="n">RootIO</span><span class="o">::</span><span class="n">Instance</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">Close</span><span class="p">();</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 <p>这里输出文件名取为 <code>g4sim.root</code>。若需要区分不同靶条件、不同激发态方案或不同几何设置，可以在文件名中加入相应标签，例如 <code>g4sim_ch2.root</code>、<code>g4sim_cd2.root</code> 或 <code>g4sim_ex.root</code>。</p>
 <hr/>
 <h2 id="12-ROOT-%E6%A0%91%E7%9A%84%E7%BB%84%E7%BB%87%E6%96%B9%E5%BC%8F">12 ROOT 树的组织方式<a class="anchor-link" href="#12-ROOT-%E6%A0%91%E7%9A%84%E7%BB%84%E7%BB%87%E6%96%B9%E5%BC%8F">¶</a></h2><p>输出同时保留真值、通道读数和选择标志；不必把全部 step 写入分析树。下面先展示标量分支的写法，完整多粒子分析还需要后述的逐通道信息，不能仅用望远镜总能量直接计算 Q 值。能量与动量输出分别统一用 MeV、MeV/$c$，位置用 mm。</p>
@@ -8409,7 +8409,7 @@ cmake --build build -j4
 <li>$^{10}\mathrm{Be}$ 真值四动量：<code>be_px</code>, <code>be_py</code>, <code>be_pz</code>, <code>be_E</code></li>
 </ul>
 <p>分支定义可写为</p>
-<div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"vx"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="s">"vx/D"</span><span class="p">);</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">写入反应顶点和粒子真值</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"vx"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vx</span><span class="p">,</span><span class="w"> </span><span class="s">"vx/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"vy"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vy</span><span class="p">,</span><span class="w"> </span><span class="s">"vy/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"vz"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">vz</span><span class="p">,</span><span class="w"> </span><span class="s">"vz/D"</span><span class="p">);</span>
 
@@ -8430,7 +8430,7 @@ cmake --build build -j4
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"be_py"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">be_py</span><span class="p">,</span><span class="w"> </span><span class="s">"be_py/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"be_pz"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">be_pz</span><span class="p">,</span><span class="w"> </span><span class="s">"be_pz/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"be_E"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">be_E</span><span class="p">,</span><span class="w">  </span><span class="s">"be_E/D"</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <p>这些量主要用于理解模拟输入、检查不同激发态分支的重建效果，以及在需要时和实验分析结果进行对照。</p>
 <h3 id="2.-$T_0$-%E7%9A%84%E5%AE%9E%E9%AA%8C%E8%AF%BB%E5%87%BA%E5%88%86%E6%94%AF">2. $T_0$ 的实验读出分支<a class="anchor-link" href="#2.-$T_0$-%E7%9A%84%E5%AE%9E%E9%AA%8C%E8%AF%BB%E5%87%BA%E5%88%86%E6%94%AF">¶</a></h3><p>$T_0$ 中可能同时有 α 和 Be。下面的每层标量总能量可作监视谱，但不能单独保存两粒子的独立测量。用于实际重建时，还要保存每面、每条被触发条带的能量和编号，再做 front/back 配对、跨层关联与 PID。不要从真值 trackID 直接指定重建的粒子配对。</p>
 <p>建议包含：</p>
@@ -8447,7 +8447,7 @@ cmake --build build -j4
 <li><code>t0_mult_D3</code></li>
 </ul>
 <p>代码可写为</p>
-<div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_E_D1"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t0_E_D1</span><span class="p">,</span><span class="w">  </span><span class="s">"t0_E_D1/D"</span><span class="p">);</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">定义 T₀ 望远镜的探测器分支</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_E_D1"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t0_E_D1</span><span class="p">,</span><span class="w">  </span><span class="s">"t0_E_D1/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_E_D2"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t0_E_D2</span><span class="p">,</span><span class="w">  </span><span class="s">"t0_E_D2/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_E_D3"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t0_E_D3</span><span class="p">,</span><span class="w">  </span><span class="s">"t0_E_D3/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_E_SSD"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t0_E_SSD</span><span class="p">,</span><span class="w"> </span><span class="s">"t0_E_SSD/D"</span><span class="p">);</span>
@@ -8459,26 +8459,26 @@ cmake --build build -j4
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_mult_D1"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t0_mult_D1</span><span class="p">,</span><span class="w"> </span><span class="s">"t0_mult_D1/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_mult_D2"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t0_mult_D2</span><span class="p">,</span><span class="w"> </span><span class="s">"t0_mult_D2/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t0_mult_D3"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t0_mult_D3</span><span class="p">,</span><span class="w"> </span><span class="s">"t0_mult_D3/I"</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="3.-$T_1$%E3%80%81$T_2$-%E7%9A%84%E5%AE%9E%E9%AA%8C%E8%AF%BB%E5%87%BA%E5%88%86%E6%94%AF">3. $T_1$、$T_2$ 的实验读出分支<a class="anchor-link" href="#3.-$T_1$%E3%80%81$T_2$-%E7%9A%84%E5%AE%9E%E9%AA%8C%E8%AF%BB%E5%87%BA%E5%88%86%E6%94%AF">¶</a></h3><p>侧向望远镜主要探测反冲质子，因此对于每个侧向望远镜，至少保留 DSSD、SSD、CsI 的能量以及 DSSD 条带位置和多重性。</p>
 <p>对于 $T_1$：</p>
-<div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_E_DSSD"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t1_E_DSSD</span><span class="p">,</span><span class="w"> </span><span class="s">"t1_E_DSSD/D"</span><span class="p">);</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">定义 T₁ 望远镜的探测器分支</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_E_DSSD"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t1_E_DSSD</span><span class="p">,</span><span class="w"> </span><span class="s">"t1_E_DSSD/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_E_SSD"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t1_E_SSD</span><span class="p">,</span><span class="w">  </span><span class="s">"t1_E_SSD/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_E_CsI"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t1_E_CsI</span><span class="p">,</span><span class="w">  </span><span class="s">"t1_E_CsI/D"</span><span class="p">);</span>
 
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_StripX"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t1_StripX</span><span class="p">,</span><span class="w"> </span><span class="s">"t1_StripX/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_StripY"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t1_StripY</span><span class="p">,</span><span class="w"> </span><span class="s">"t1_StripY/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t1_mult"</span><span class="p">,</span><span class="w">   </span><span class="o">&amp;</span><span class="n">t1_mult</span><span class="p">,</span><span class="w">   </span><span class="s">"t1_mult/I"</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <p>对于 $T_2$：</p>
-<div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_E_DSSD"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t2_E_DSSD</span><span class="p">,</span><span class="w"> </span><span class="s">"t2_E_DSSD/D"</span><span class="p">);</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">定义 T₂ 望远镜的探测器分支</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_E_DSSD"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t2_E_DSSD</span><span class="p">,</span><span class="w"> </span><span class="s">"t2_E_DSSD/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_E_SSD"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t2_E_SSD</span><span class="p">,</span><span class="w">  </span><span class="s">"t2_E_SSD/D"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_E_CsI"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">t2_E_CsI</span><span class="p">,</span><span class="w">  </span><span class="s">"t2_E_CsI/D"</span><span class="p">);</span>
 
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_StripX"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t2_StripX</span><span class="p">,</span><span class="w"> </span><span class="s">"t2_StripX/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_StripY"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">t2_StripY</span><span class="p">,</span><span class="w"> </span><span class="s">"t2_StripY/I"</span><span class="p">);</span>
 <span class="n">fTree</span><span class="o">-&gt;</span><span class="n">Branch</span><span class="p">(</span><span class="s">"t2_mult"</span><span class="p">,</span><span class="w">   </span><span class="o">&amp;</span><span class="n">t2_mult</span><span class="p">,</span><span class="w">   </span><span class="s">"t2_mult/I"</span><span class="p">);</span>
-</pre></div>
+</pre></div></div></details>
 <h3 id="4.-%E7%AC%A6%E5%90%88%E6%A0%87%E5%BF%97%E5%88%86%E6%94%AF">4. 符合标志分支<a class="anchor-link" href="#4.-%E7%AC%A6%E5%90%88%E6%A0%87%E5%BF%97%E5%88%86%E6%94%AF">¶</a></h3><p>为了在分析中快速筛选事件，应同时保存事件级的符合标志：</p>
 <ul>
 <li><code>flag_hitT0</code></li>
@@ -8494,7 +8494,7 @@ cmake --build build -j4
 </pre></div>
 <hr/>
 <h2 id="13-%E4%BA%8B%E4%BB%B6%E5%86%99%E5%85%A5">13 事件写入<a class="anchor-link" href="#13-%E4%BA%8B%E4%BB%B6%E5%86%99%E5%85%A5">¶</a></h2><p>在 <code>EventAction.cc</code> 中，当事件整理完成后，将对应变量写入 <code>RootIO</code> 的缓存成员，然后调用 <code>Fill()</code>。例如</p>
-<div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">EventAction::EndOfEventAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">G4Event</span><span class="o">*</span><span class="p">)</span>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">EndOfEventAction　汇总通道并写入一条事例</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">EventAction::EndOfEventAction</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">G4Event</span><span class="o">*</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="k">auto</span><span class="o">*</span><span class="w"> </span><span class="n">io</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RootIO</span><span class="o">::</span><span class="n">Instance</span><span class="p">();</span>
 
@@ -8526,7 +8526,7 @@ cmake --build build -j4
 
 <span class="w">    </span><span class="n">io</span><span class="o">-&gt;</span><span class="n">Fill</span><span class="p">();</span>
 <span class="p">}</span>
-</pre></div>
+</pre></div></div></details>
 <p>每个事件开始时将缓存能量和多重性清零、未命中条带编号设为 −1，事件结束后再统一 Fill()。本例的单一 RootIO 写法用于串行运行；多线程运行需要线程独立输出或 Geant4 的分析合并机制，不能让多个 worker 同时写同一个 TTree。</p>
 <hr/>
 <h2 id="4.7.14-ROOT-%E6%96%87%E4%BB%B6%E7%9A%84%E6%89%93%E5%BC%80%E6%96%B9%E5%BC%8F">14 ROOT 文件的打开方式<a class="anchor-link" href="#4.7.14-ROOT-%E6%96%87%E4%BB%B6%E7%9A%84%E6%89%93%E5%BC%80%E6%96%B9%E5%BC%8F">¶</a></h2><p>程序运行结束后，将得到 ROOT 文件，例如</p>

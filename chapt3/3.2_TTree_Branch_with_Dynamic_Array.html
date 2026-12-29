@@ -8340,7 +8340,8 @@ Core.unzipJSON(27049,'WkwIhiEAqWkAeAHtnW2TG0WSgP/KxsR9nJ1Qt/pFPfpkbLzmzoADm8M+Ym
 <div class="jp-InputArea jp-Cell-inputArea">
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-c++"><pre><span></span><span class="n">TCanvas</span><span class="w"> </span><span class="o">*</span><span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="k">new</span><span class="w"> </span><span class="n">TCanvas</span><span class="p">(</span><span class="s">"c1"</span><span class="p">,</span><span class="s">"c1"</span><span class="p">,</span><span class="mi">600</span><span class="p">,</span><span class="mi">600</span><span class="p">);</span>
+<div class="highlight hl-c++"><pre><span></span><span class="n">c1</span><span class="o">-&gt;</span><span class="n">Close</span><span class="p">();</span>
+<span class="n">c1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TCanvas</span><span class="p">(</span><span class="s">"c1"</span><span class="p">,</span><span class="s">"c1"</span><span class="p">,</span><span class="mi">600</span><span class="p">,</span><span class="mi">600</span><span class="p">);</span>
 <span class="n">c1</span><span class="o">-&gt;</span><span class="n">Clear</span><span class="p">();</span>
 <span class="n">tree</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">(</span><span class="s">"abs(rid[0]-rid[1])&gt;&gt;(10,0,10)"</span><span class="p">,</span><span class="w"> </span><span class="s">"rhit==2"</span><span class="p">,</span><span class="w"> </span><span class="s">"hist"</span><span class="p">);</span>
 <span class="n">c1</span><span class="o">-&gt;</span><span class="n">Draw</span><span class="p">();</span>
@@ -8389,12 +8390,6 @@ Core.unzipJSON(19891,'WkwIqR0As00AeAHVnO1zG8eRh/8VFysf7qoYFnax2Beg8kEvVuQ72VJZck
    }
    process_root_plot_1798523716963();
 </script>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>Warning in &lt;TCanvas::Constructor&gt;: Deleting canvas with same name: c1
-</pre>
 </div>
 </div>
 </div>

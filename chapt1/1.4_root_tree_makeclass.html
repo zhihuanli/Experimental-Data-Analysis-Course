@@ -7810,17 +7810,7 @@ a.anchor-link {
 <h3 id="1.-%E6%89%8B%E5%8A%A8%E7%BC%96%E5%86%99%E9%80%90%E4%BA%8B%E4%BB%B6%E8%AF%BB%E5%8F%96ROOT%E6%96%87%E4%BB%B6%E5%88%86%E6%9E%90">1. 手动编写逐事件读取ROOT文件分析</h3><ul>
 <li>用户需要手动管理内存变量与磁盘数据分支（Branch）的映射， 这种方式在分支较少时可行。。</li>
 </ul>
-<div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Analyze</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="c1">// 1. 声明本地工作区变量</span>
-<span class="w">    </span><span class="n">Int_t</span><span class="w"> </span><span class="n">raw_pid</span><span class="p">;</span><span class="w"> </span>
-<span class="w">    </span><span class="n">Double_t</span><span class="w"> </span><span class="n">raw_tL</span><span class="p">,</span><span class="w"> </span><span class="n">raw_tR</span><span class="p">;</span><span class="w"> </span>
-
-<p><span class="w">    </span><span class="c1">// 2. 手动绑定地址：将磁盘 Branch 映射到内存变量地址</span>
-<span class="w">    </span><span class="n">tIn</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"pid"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">raw_pid</span><span class="p">);</span>
-<span class="w">    </span><span class="n">tIn</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"tL"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">raw_tL</span><span class="p">);</span>
-<span class="w">    </span><span class="c1">// ... 若有几十个分支，此处将极其冗长</span>
-<span class="p">}</span>
-</p></pre></div>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">Analyze　绑定分支并逐事例读取数据</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Analyze</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>&#10;<span class="w">    </span><span class="c1">// 1. 声明本地工作区变量</span>&#10;<span class="w">    </span><span class="n">Int_t</span><span class="w"> </span><span class="n">raw_pid</span><span class="p">;</span><span class="w"> </span>&#10;<span class="w">    </span><span class="n">Double_t</span><span class="w"> </span><span class="n">raw_tL</span><span class="p">,</span><span class="w"> </span><span class="n">raw_tR</span><span class="p">;</span><span class="w"> </span>&#10;&#10;<span class="w">    </span><span class="c1">// 2. 手动绑定地址：将磁盘 Branch 映射到内存变量地址</span>&#10;<span class="w">    </span><span class="n">tIn</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"pid"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">raw_pid</span><span class="p">);</span>&#10;<span class="w">    </span><span class="n">tIn</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"tL"</span><span class="p">,</span><span class="w">  </span><span class="o">&amp;</span><span class="n">raw_tL</span><span class="p">);</span>&#10;<span class="w">    </span><span class="c1">// ... 若有几十个分支，此处将极其冗长</span>&#10;<span class="p">}</span>&#10;</pre></div></div></details>
 <ul>
 <li>但当处理复杂的 ROOT 文件（如包含多维数组或数十个物理量分支）时，手动编写变量声明和 <code>SetBranchAddress</code> 既繁琐又极易出错。</li>
 </ul>
@@ -7984,40 +7974,13 @@ a.anchor-link {
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>ROOT 会生成 <code>ppac.h</code> 和 <code>ppac.C</code>。<strong>类 <code>ppac</code> 定义了该实验数据的结构及其操作接口，可以被视为一个自定义的高级数据类型。</strong></p>
 <h3 id="3.-ppac.h%EF%BC%9A%E7%B1%BB%E7%9A%84%E5%A3%B0%E6%98%8E%E4%B8%8E%E6%88%90%E5%91%98%E5%AE%9A%E4%B9%89">3. ppac.h：类的声明与成员定义</h3><p><code>ppac.h</code> 负责定义数据的“模样”。根据源代码，其实际结构如下：</p>
+<p>下列代码仅节选 <code>ppac.h</code> 的部分内容。运行时使用 ROOT 生成的完整文件，保留分支指针及 <code>Init</code>、<code>LoadTree</code> 的实现。生成的析构函数会删除当前输入文件，请勿重复释放同一个 <code>TFile</code>。</p>
 <p><strong>A. 成员变量（数据存放区）</strong>
 类内部自动声明了与 Tree 分支完全对应的变量。相比传统做法，它能自动处理复杂的数组维度。</p>
-<div class="highlight"><pre><span></span><span class="cp">#ifndef ppac_h</span>
-<span class="cp">#define ppac_h</span>
-
-<p><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TROOT.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TChain.h&gt;</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TFile.h&gt;</span></p>
-<p><span class="k">class</span><span class="w"> </span><span class="nc">ppac</span><span class="w"> </span><span class="p">{</span>
-<span class="k">public</span><span class="w"> </span><span class="o">:</span>
-<span class="w">   </span><span class="n">TTree</span><span class="w">          </span><span class="o">*</span><span class="n">fChain</span><span class="p">;</span><span class="w">   </span><span class="c1">//! 指向当前 TTree 或 TChain 的指针</span>
-<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">fCurrent</span><span class="p">;</span><span class="w"> </span><span class="c1">//! 当前 Tree 在 Chain 中的编号</span></p>
-<p><span class="w">   </span><span class="c1">// --- 自动生成的 Leaf (叶子) 变量 ---</span>
-<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">beamTrig</span><span class="p">;</span>
-<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">must2Trig</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
-<span class="w">   </span><span class="n">Float_t</span><span class="w">         </span><span class="n">F8PPACRawData</span><span class="p">[</span><span class="mi">5</span><span class="p">][</span><span class="mi">10</span><span class="p">];</span><span class="w"> </span><span class="c1">// 自动处理了数组维度</span>
-<span class="w">   </span><span class="n">Float_t</span><span class="w">         </span><span class="n">AoQ</span><span class="p">[</span><span class="mi">9</span><span class="p">][</span><span class="mi">4</span><span class="p">];</span>
-<span class="w">   </span><span class="c1">// ... </span></p>
-<p><span class="w">   </span><span class="c1">// 【用户扩展】：你可以在此处手动添加自定义变量</span>
-<span class="w">   </span><span class="c1">// 例如：Double_t x_cal; 它们将成为 ppac 类型的一部分</span>
-</p></pre></div>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac.h　保存分支读数的成员变量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="cp">#ifndef ppac_h</span>&#10;<span class="cp">#define ppac_h</span>&#10;&#10;<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TROOT.h&gt;</span>&#10;<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TChain.h&gt;</span>&#10;<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;TFile.h&gt;</span>&#10;&#10;<span class="k">class</span><span class="w"> </span><span class="nc">ppac</span><span class="w"> </span><span class="p">{</span>&#10;<span class="k">public</span><span class="w"> </span><span class="o">:</span>&#10;<span class="w">   </span><span class="n">TTree</span><span class="w">          </span><span class="o">*</span><span class="n">fChain</span><span class="p">;</span><span class="w">   </span><span class="c1">//! 指向当前 TTree 或 TChain 的指针</span>&#10;<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">fCurrent</span><span class="p">;</span><span class="w"> </span><span class="c1">//! 当前 Tree 在 Chain 中的编号</span>&#10;&#10;<span class="w">   </span><span class="c1">// --- 自动生成的 Leaf (叶子) 变量 ---</span>&#10;<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">beamTrig</span><span class="p">;</span>&#10;<span class="w">   </span><span class="n">Int_t</span><span class="w">           </span><span class="n">must2Trig</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>&#10;<span class="w">   </span><span class="n">Float_t</span><span class="w">         </span><span class="n">F8PPACRawData</span><span class="p">[</span><span class="mi">5</span><span class="p">][</span><span class="mi">10</span><span class="p">];</span><span class="w"> </span><span class="c1">// 自动处理了数组维度</span>&#10;<span class="w">   </span><span class="n">Float_t</span><span class="w">         </span><span class="n">AoQ</span><span class="p">[</span><span class="mi">9</span><span class="p">][</span><span class="mi">4</span><span class="p">];</span>&#10;<span class="w">   </span><span class="c1">// ... </span>&#10;&#10;<span class="w">   </span><span class="c1">// 【用户扩展】：你可以在此处手动添加自定义变量</span>&#10;<span class="w">   </span><span class="c1">// 例如：Double_t x_cal; 它们将成为 ppac 类型的一部分</span>&#10;</pre></div></div></details>
 <p><strong>B. 成员函数（操作接口声明）</strong>
 类不仅包含数据，还定义了操作数据的函数：</p>
-<div class="highlight"><pre><span></span><span class="w">   </span><span class="c1">// --- 自动生成的成员函数 ---</span>
-<span class="w">   </span><span class="n">ppac</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="o">=</span><span class="mi">0</span><span class="p">);</span><span class="w">           </span><span class="c1">// 构造函数：用于初始化</span>
-<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">ppac</span><span class="p">();</span><span class="w">               </span><span class="c1">// 析构函数：用于清理资源</span>
-<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="n">Int_t</span><span class="w">    </span><span class="nf">GetEntry</span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">entry</span><span class="p">);</span><span class="w">      </span><span class="c1">// 读取数据</span>
-<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Init</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">);</span><span class="w">             </span><span class="c1">// 核心：执行地址绑定</span>
-<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Loop</span><span class="p">();</span><span class="w">                        </span><span class="c1">// 主分析循环</span>
-<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Show</span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span><span class="w">     </span><span class="c1">// 打印数据</span>
-<span class="w">   </span>
-<span class="w">   </span><span class="c1">// 【用户扩展】：你可以在此处声明新的成员函数，例如 virtual void Calibrate();</span>
-<span class="p">};</span>
-</pre></div>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac.h　构造函数与成员函数的声明</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="w">   </span><span class="c1">// --- 自动生成的成员函数 ---</span>&#10;<span class="w">   </span><span class="n">ppac</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="o">=</span><span class="mi">0</span><span class="p">);</span><span class="w">           </span><span class="c1">// 构造函数：用于初始化</span>&#10;<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="o">~</span><span class="n">ppac</span><span class="p">();</span><span class="w">               </span><span class="c1">// 析构函数：用于清理资源</span>&#10;<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="n">Int_t</span><span class="w">    </span><span class="nf">GetEntry</span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">entry</span><span class="p">);</span><span class="w">      </span><span class="c1">// 读取数据</span>&#10;<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Init</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">);</span><span class="w">             </span><span class="c1">// 核心：执行地址绑定</span>&#10;<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Loop</span><span class="p">();</span><span class="w">                        </span><span class="c1">// 主分析循环</span>&#10;<span class="w">   </span><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w">     </span><span class="nf">Show</span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">);</span><span class="w">     </span><span class="c1">// 打印数据</span>&#10;<span class="w">   </span>&#10;<span class="w">   </span><span class="c1">// 【用户扩展】：你可以在此处声明新的成员函数，例如 virtual void Calibrate();</span>&#10;<span class="p">};</span>&#10;</pre></div></div></details>
 <hr/>
 <h4 id="%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0%E4%B8%8E-Init()">构造函数与 Init()</h4><p><strong>构造函数 (Constructor)</strong>
 在 <code>ppac.h</code> 的实现部分（<code>#ifdef ppac_cxx</code>），定义了类的<strong>构造函数</strong>。</p>
@@ -8026,31 +7989,10 @@ a.anchor-link {
 <li><strong>触发时机</strong>：<strong>一旦类被实例化（创建对象），构造函数就会立即自动运行。</strong></li>
 <li><strong>源代码实现</strong>：如果实例化时不传入任何参数（tree == 0），构造函数会默认去打开生成该类时的原始文件（run0005.root），并立即调用 Init(tree) 自动完成所有的 SetBranchAddress 映射工作。</li>
 </ul>
-<div class="highlight"><pre><span></span><span class="n">ppac</span><span class="o">::</span><span class="n">ppac</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fChain</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span>
-<span class="p">{</span>
-<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tree</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="c1">// 自动连接生成代码时的原始文件 run0005.root</span>
-<span class="w">      </span><span class="n">TFile</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">TFile</span><span class="o">*</span><span class="p">)</span><span class="n">gROOT</span><span class="o">-&gt;</span><span class="n">GetListOfFiles</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">FindObject</span><span class="p">(</span><span class="s">"run0005.root"</span><span class="p">);</span>
-<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">f</span><span class="o">-&gt;</span><span class="n">IsOpen</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TFile</span><span class="p">(</span><span class="s">"run0005.root"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
-<span class="w">      </span><span class="n">f</span><span class="o">-&gt;</span><span class="n">GetObject</span><span class="p">(</span><span class="s">"tree"</span><span class="p">,</span><span class="n">tree</span><span class="p">);</span>
-<span class="w">   </span><span class="p">}</span>
-<span class="w">   </span><span class="n">Init</span><span class="p">(</span><span class="n">tree</span><span class="p">);</span><span class="w"> </span><span class="c1">// 实例化时立即执行关键的地址绑定</span>
-<span class="p">}</span>
-</pre></div>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac::ppac　打开默认文件并初始化树</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="n">ppac</span><span class="o">::</span><span class="n">ppac</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">)</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">fChain</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span>&#10;<span class="p">{</span>&#10;<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tree</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>&#10;<span class="w">      </span><span class="c1">// 自动连接生成代码时的原始文件 run0005.root</span>&#10;<span class="w">      </span><span class="n">TFile</span><span class="w"> </span><span class="o">*</span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">TFile</span><span class="o">*</span><span class="p">)</span><span class="n">gROOT</span><span class="o">-&gt;</span><span class="n">GetListOfFiles</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">FindObject</span><span class="p">(</span><span class="s">"run0005.root"</span><span class="p">);</span>&#10;<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="o">!</span><span class="n">f</span><span class="o">-&gt;</span><span class="n">IsOpen</span><span class="p">())</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">TFile</span><span class="p">(</span><span class="s">"run0005.root"</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>&#10;<span class="w">      </span><span class="n">f</span><span class="o">-&gt;</span><span class="n">GetObject</span><span class="p">(</span><span class="s">"tree"</span><span class="p">,</span><span class="n">tree</span><span class="p">);</span>&#10;<span class="w">   </span><span class="p">}</span>&#10;<span class="w">   </span><span class="n">Init</span><span class="p">(</span><span class="n">tree</span><span class="p">);</span><span class="w"> </span><span class="c1">// 实例化时立即执行关键的地址绑定</span>&#10;<span class="p">}</span>&#10;</pre></div></div></details>
 <p><strong>Init() 函数</strong>
 <code>Init()</code> 实现了传统做法中所有的 <code>SetBranchAddress</code> 操作，将磁盘数据流导向类成员变量。</p>
-<div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">ppac::Init</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">)</span>
-<span class="p">{</span>
-<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">tree</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
-<span class="w">   </span><span class="n">fChain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>
-<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetMakeClass</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
-
-<p><span class="w">   </span><span class="c1">// 自动生成的地址绑定代码：将 Branch 名称与类成员变量地址关联</span>
-<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"beamTrig"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">beamTrig</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b_beamTrig</span><span class="p">);</span>
-<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"F8PPACRawData"</span><span class="p">,</span><span class="w"> </span><span class="n">F8PPACRawData</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b_F8PPACRawData</span><span class="p">);</span>
-<span class="w">   </span><span class="c1">// ... </span>
-<span class="p">}</span>
-</p></pre></div>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac::Init　绑定分支与成员变量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">ppac::Init</span><span class="p">(</span><span class="n">TTree</span><span class="w"> </span><span class="o">*</span><span class="n">tree</span><span class="p">)</span>&#10;<span class="p">{</span>&#10;<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">tree</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>&#10;<span class="w">   </span><span class="n">fChain</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tree</span><span class="p">;</span>&#10;<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetMakeClass</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>&#10;&#10;<span class="w">   </span><span class="c1">// 自动生成的地址绑定代码：将 Branch 名称与类成员变量地址关联</span>&#10;<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"beamTrig"</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">beamTrig</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b_beamTrig</span><span class="p">);</span>&#10;<span class="w">   </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">SetBranchAddress</span><span class="p">(</span><span class="s">"F8PPACRawData"</span><span class="p">,</span><span class="w"> </span><span class="n">F8PPACRawData</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">b_F8PPACRawData</span><span class="p">);</span>&#10;<span class="w">   </span><span class="c1">// ... </span>&#10;<span class="p">}</span>&#10;</pre></div></div></details>
 <p><strong><code>fChain</code>：它是类内部访问 Tree 的全局接口。所有的读取操作（如 GetEntry）最终都通过 fChain 执行。</strong></p>
 <p><strong>Loop() 函数</strong></p>
 <ul>
@@ -8063,86 +8005,15 @@ a.anchor-link {
 </ul>
 <p><strong>原始 Loop() 框架</strong></p>
 <p>生成的原始代码是一个空循环，展示了标准的数据读取流程：</p>
-<div class="highlight"><pre><span></span><span class="cp">#define ppac_cxx</span>
-<span class="cp">#include</span><span class="w"> </span><span class="cpf">"ppac.h"</span>
-
-<p><span class="kt">void</span><span class="w"> </span><span class="nf">ppac::Loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fChain</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>
-<span class="w">   </span><span class="n">Long64_t</span><span class="w"> </span><span class="n">nentries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">GetEntriesFast</span><span class="p">();</span><span class="w"> </span><span class="c1">// 获取总事件数</span></p>
-<p><span class="w">   </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">jentry</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">jentry</span><span class="o">&lt;</span><span class="n">nentries</span><span class="p">;</span><span class="n">jentry</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="n">Long64_t</span><span class="w"> </span><span class="n">ientry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoadTree</span><span class="p">(</span><span class="n">jentry</span><span class="p">);</span><span class="w"> </span><span class="c1">// 确定当前 Entry 在哪个 Tree</span>
-<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ientry</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>
-<span class="w">      </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">GetEntry</span><span class="p">(</span><span class="n">jentry</span><span class="p">);</span><span class="w"> </span><span class="c1">// 核心：将该行数据真正读入 .h 中声明的变量中</span>
-<span class="w">      </span>
-<span class="w">      </span><span class="c1">// 用户在此处扩展代码...</span>
-<span class="w">   </span><span class="p">}</span>
-<span class="p">}</span>
-</p></pre></div>
-<p><strong>用户物理逻辑扩展：</strong></p>
-<p>用户通过在 Loop() 中添加输出流和计算逻辑，将原始数据转化为物理量：</p>
-<p><strong>下列代码保存到ppac1.C中</strong></p>
-<pre><code class="language-cpp">#define ppac_cxx
-#include "ppac.h"
-#include &lt;TH2.h&gt;
-#include &lt;TStyle.h&gt;
-#include &lt;TCanvas.h&gt;
-
-<p>TH1D *h1 = new TH1D("h1", "h1", 2000, 0, 2000);
-void ppac::Loop()
-{
-if (!fChain) return;
-//new tree and root file
-TFile *opf = new TFile("ppac_demo.root", "recreate");
-TTree *tree = new TTree("tree", "ppac");</p>
-<p>Double_t txl, txr, tyd, tyu, ta;
-Double_t x, y;
-tree-&gt;Branch("txl", &amp;txl, "txl/D");
-tree-&gt;Branch("txr", &amp;txr, "txr/D");
-tree-&gt;Branch("tyd", &amp;tyd, "tyd/D");
-tree-&gt;Branch("tyu", &amp;tyu, "tyu/D");
-tree-&gt;Branch("ta",  &amp;ta,  "ta/D");
-tree-&gt;Branch("x",   &amp;x,   "x/D");
-tree-&gt;Branch("y",   &amp;y,   "y/D");</p>
-<pre><code>//TTree *fChain - Pointer pointing to the tree</code></pre>
-<p>if (fChain == 0) return;</p>
-<p>Long64_t nentries = fChain-&gt;GetEntriesFast();</p>
-<p>Long64_t nbytes = 0, nb = 0;
-for (Long64_t jentry = 0; jentry &lt; nentries; jentry++) {
-Long64_t ientry = LoadTree(jentry);
-if (ientry &lt; 0) break;
-nb = fChain-&gt;GetEntry(jentry);   nbytes += nb;</p>
-<pre><code> //user code
- h1-&amp;gt;Fill(F8PPACRawData[0][1] + F8PPACRawData[0][0] - 2*F8PPACRawData[0][4]);
-
- txl = F8PPACRawData[0][0];
- txr = F8PPACRawData[0][1];
- tyd = F8PPACRawData[0][2];
- tyu = F8PPACRawData[0][3];
- ta = F8PPACRawData[0][4];
-
- bool bx = txl&amp;gt;0 &amp;amp;&amp;amp; txr&amp;gt;0 &amp;amp;&amp;amp; txl&amp;lt;4900 &amp;amp;&amp;amp; txr&amp;lt;4900;
- bool by = tyu&amp;gt;0 &amp;amp;&amp;amp; tyd&amp;gt;0 &amp;amp;&amp;amp; tyu&amp;lt;4900 &amp;amp;&amp;amp; tyd&amp;lt;4900;
- bool ba = ta&amp;lt;600 &amp;amp;&amp;amp; ta&amp;gt;250;
-
- x =- 5000;
- y =- 5000;
- if(bx &amp;amp;&amp;amp; by &amp;amp;&amp;amp; ba) {
-     x = txr - txl;
-     y = tyu - tyd;
-     tree-&amp;gt;Fill();
- }
-    if(jentry%100000 == 0) cout &amp;lt;&amp;lt; "processing " &amp;lt;&amp;lt; jentry &amp;lt;&amp;lt; endl;</code></pre>
-<p>}
-cout &lt;&lt; "Input=" &lt;&lt; nentries &lt;&lt; ", selected=" &lt;&lt; tree-&gt;GetEntries() &lt;&lt; endl;
-tree-&gt;Write();
-opf-&gt;Close();
-}</p></code></pre>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac.C　MakeClass 生成的事件循环</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><span></span><span class="cp">#define ppac_cxx</span>&#10;<span class="cp">#include</span><span class="w"> </span><span class="cpf">"ppac.h"</span>&#10;&#10;<span class="kt">void</span><span class="w"> </span><span class="nf">ppac::Loop</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>&#10;<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fChain</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="p">;</span>&#10;<span class="w">   </span><span class="n">Long64_t</span><span class="w"> </span><span class="n">nentries</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">GetEntriesFast</span><span class="p">();</span><span class="w"> </span><span class="c1">// 获取总事件数</span>&#10;&#10;<span class="w">   </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="n">Long64_t</span><span class="w"> </span><span class="n">jentry</span><span class="o">=</span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">jentry</span><span class="o">&lt;</span><span class="n">nentries</span><span class="p">;</span><span class="n">jentry</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>&#10;<span class="w">      </span><span class="n">Long64_t</span><span class="w"> </span><span class="n">ientry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LoadTree</span><span class="p">(</span><span class="n">jentry</span><span class="p">);</span><span class="w"> </span><span class="c1">// 确定当前 Entry 在哪个 Tree</span>&#10;<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ientry</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">break</span><span class="p">;</span>&#10;<span class="w">      </span><span class="n">fChain</span><span class="o">-&gt;</span><span class="n">GetEntry</span><span class="p">(</span><span class="n">jentry</span><span class="p">);</span><span class="w"> </span><span class="c1">// 核心：将该行数据真正读入 .h 中声明的变量中</span>&#10;<span class="w">      </span>&#10;<span class="w">      </span><span class="c1">// 用户在此处扩展代码...</span>&#10;<span class="w">   </span><span class="p">}</span>&#10;<span class="p">}</span>&#10;</pre></div></div></details>
+<p>把修改后的事件循环保存为 <code>ppac1.C</code>。先检查两端和阳极的时间信号，再由两端时间差计算 <code>x</code>、<code>y</code>，将结果写入 <code>ppac_demo.root</code>。</p>
+<details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ppac1.C　选择有效时间信号并保存位置</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">#define ppac_cxx&#10;#include "ppac.h"&#10;#include &lt;TH2.h&gt;&#10;#include &lt;TStyle.h&gt;&#10;#include &lt;TCanvas.h&gt;&#10;&#10;TH1D *h1 = new TH1D("h1", "h1", 2000, 0, 2000);&#10;void ppac::Loop()&#10;{&#10;  if (!fChain) return;&#10;  //new tree and root file&#10;  TFile *opf = new TFile("ppac_demo.root", "recreate");&#10;  TTree *tree = new TTree("tree", "ppac");&#10;&#10;  Double_t txl, txr, tyd, tyu, ta;&#10;  Double_t x, y;&#10;  tree-&gt;Branch("txl", &amp;txl, "txl/D");&#10;  tree-&gt;Branch("txr", &amp;txr, "txr/D");&#10;  tree-&gt;Branch("tyd", &amp;tyd, "tyd/D");&#10;  tree-&gt;Branch("tyu", &amp;tyu, "tyu/D");&#10;  tree-&gt;Branch("ta",  &amp;ta,  "ta/D");&#10;  tree-&gt;Branch("x",   &amp;x,   "x/D");&#10;  tree-&gt;Branch("y",   &amp;y,   "y/D");&#10;&#10;    //TTree *fChain - Pointer pointing to the tree&#10;   if (fChain == 0) return;&#10;&#10;   Long64_t nentries = fChain-&gt;GetEntriesFast();&#10;&#10;   Long64_t nbytes = 0, nb = 0;&#10;   for (Long64_t jentry = 0; jentry &lt; nentries; jentry++) {&#10;      Long64_t ientry = LoadTree(jentry);&#10;      if (ientry &lt; 0) break;&#10;      nb = fChain-&gt;GetEntry(jentry);   nbytes += nb;&#10;&#10;     //user code&#10;     h1-&gt;Fill(F8PPACRawData[0][1] + F8PPACRawData[0][0] - 2*F8PPACRawData[0][4]);&#10;&#10;     txl = F8PPACRawData[0][0];&#10;     txr = F8PPACRawData[0][1];&#10;     tyd = F8PPACRawData[0][2];&#10;     tyu = F8PPACRawData[0][3];&#10;     ta = F8PPACRawData[0][4];&#10;&#10;     bool bx = txl&gt;0 &amp;&amp; txr&gt;0 &amp;&amp; txl&lt;4900 &amp;&amp; txr&lt;4900;&#10;     bool by = tyu&gt;0 &amp;&amp; tyd&gt;0 &amp;&amp; tyu&lt;4900 &amp;&amp; tyd&lt;4900;&#10;     bool ba = ta&lt;600 &amp;&amp; ta&gt;250;&#10;&#10;     x = -5000;&#10;     y = -5000;&#10;     if(bx &amp;&amp; by &amp;&amp; ba) {&#10;         x = txr - txl;&#10;         y = tyu - tyd;&#10;         tree-&gt;Fill();&#10;     }&#10;        if(jentry%100000 == 0) cout &lt;&lt; "processing " &lt;&lt; jentry &lt;&lt; endl;&#10;   }&#10;    cout &lt;&lt; "Input=" &lt;&lt; nentries &lt;&lt; ", selected=" &lt;&lt; tree-&gt;GetEntries() &lt;&lt; endl;&#10;    tree-&gt;Write();&#10;    opf-&gt;Close();&#10;}</code></pre></div></details>
 <hr/>
 <h2 id="5.-%E8%BF%90%E8%A1%8C%E6%B5%81%E7%A8%8B%EF%BC%9A%E4%BB%8E%E2%80%9C%E5%AE%9A%E4%B9%89%E2%80%9D%E5%88%B0%E2%80%9C%E6%89%A7%E8%A1%8C%E2%80%9D">5. 运行流程：从“定义”到“执行”</h2><p>在 ROOT 交互式终端中，操作逻辑如下：</p>
 <ol>
 <li><strong>加载定义</strong>：</li>
 </ol>
-<p>以下头文件是节选。使用 ROOT 实际生成的完整 ppac.h，不要省略分支指针及 Init/LoadTree 的实现。生成的析构函数会删除当前输入文件，不要再重复释放同一个 TFile。</p>
+
 </div>
 </div>
 </div>
@@ -8155,24 +8026,6 @@ opf-&gt;Close();
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-c++"><pre><span></span><span class="p">.</span><span class="n">L</span><span class="w"> </span><span class="n">ppac1</span><span class="p">.</span><span class="n">C</span>
 </pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>In file included from input_line_64:1:
-/Users/zhli/Desktop/course/code-new/data/chapt1/ppac1.C:49:8: warning: use of unary operator that may be intended as compound assignment (-=)
-     x =- 5000;
-       ^~
-/Users/zhli/Desktop/course/code-new/data/chapt1/ppac1.C:50:8: warning: use of unary operator that may be intended as compound assignment (-=)
-     y =- 5000;
-       ^~
-</pre>
 </div>
 </div>
 </div>

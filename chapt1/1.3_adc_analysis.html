@@ -7872,57 +7872,9 @@ $$</p>
 <li>束流/时钟触发用于监测基线。本模拟把 pid=3 设为无物理信号事件；真实的时钟触发仍可能与粒子信号偶然重叠。</li>
 </ul>
 <hr/>
-<h3 id="4.-%E4%BB%A3%E7%A0%81%EF%BC%9A%E5%9F%BA%E4%BA%8E-1.1-%E4%BB%A3%E7%A0%81%E8%BF%9B%E8%A1%8C%E4%BF%AE%E6%94%B9">4. 代码：基于 1.1 代码进行修改</h3><h4 id="%E5%AE%9A%E4%B9%89%E6%95%B0%E5%AD%97%E5%8C%96%E5%8F%82%E6%95%B0%E4%B8%8E%E5%88%86%E6%94%AF">定义数字化参数与分支</h4><div class="highlight"><pre><code class="language-cpp">// --- 新增变量 ---
-Int_t iAL, iAR;  // QDC道值 (0-4095)
-Int_t itL, itR;  // TDC道值 (0-4095)
-// 复用已有 pid：0:G, 1:N, 2:LP, 3:Pedestal
-
-<p>// --- 数字化与电子学参数 ---
-const Double_t ADC_Gain = 5.0;    // 增益
-const Double_t TDC_Gain = 25.0;   // 转换系数 (如40ps/ch)
-const Double_t Ped_L = 140.0, Ped_R = 130.0; // 基线
-const Double_t Noise = 8.5;       // 电子学噪声
-const Double_t Trig_Dly = 50.0;   // 延迟
-const Int_t    Max_ADC = 4095;    // 12-bit
-const Int_t    Threshold = 180;   // 触发阈值(道值)</p>
-<p>// --- Branch 映射 (省略原有部分) ---
-// pid 分支已在原模拟中建立，不再重复声明。
-opt-&gt;Branch("iAL", &amp;iAL, "iAL/I"); // ... 其余同理</p></code></pre></div>
-<h4 id="%E4%BA%8B%E4%BB%B6%E7%94%9F%E6%88%90-($E_n-%5Cto-E_p-%5Cto-E_%7Bee%7D$)">事件生成 ($E_n \to E_p \to E_{ee}$)</h4><div class="highlight"><pre><code class="language-cpp">// 1. 抽样生成 pid
-Double_t rnd = gr-&gt;Uniform();
-if (rnd &lt; 0.10)      pid = 3; // 空触发/时钟触发
-else if (rnd &lt; 0.20) pid = 2; // LP (质子)
-else                 pid = (gr-&gt;Uniform() &lt; 0.3) ? 0 : 1;
-
-<p>// 2. 物理过程修改
-...
-if (pid == 2) {
-Eee = gr-&gt;Gaus(50.0, 5.0);           // 此处直接指定 LP 的示意光输出分布（MeVee）
-}
-if (pid == 3) {
-Eee = 0.0;                           // Pedestal 无能量
-}</p></code></pre></div>
-<h4 id="%E6%95%B0%E5%AD%97%E5%8C%96-(Digitization)-%E4%B8%8E-%E8%A7%A6%E5%8F%91%E9%80%BB%E8%BE%91-(Trigger)">数字化 (Digitization) 与 触发逻辑 (Trigger)</h4><div class="highlight"><pre><code class="language-cpp">...
-
-<p>// 1. ADC: 幅度 * 增益 + 基线 + 噪声
-iAL = (Int_t)(AL* ADC_Gain + Ped_L + gr-&gt;Gaus(0, Noise));
-iAR = (Int_t)(AR * ADC_Gain + Ped_R + gr-&gt;Gaus(0, Noise));</p>
-<p>// 2. TDC: (时间 + 延迟) * 转换系数
-if (pid == 3) {
-itL = Max_ADC; itR = Max_ADC; // 无物理信号，TDC默认溢出
-} else {
-itL = (Int_t)((tL + Trig_Dly) * TDC_Gain );
-itR = (Int_t)((tR + Trig_Dly) * TDC_Gain );
-}</p>
-<p>// 3. 超界截断处理
-if (iAL &gt; Max_ADC) iAL = Max_ADC; if (iAL &lt; 0) iAL = 0;
-// ... iAR, itL, itR 同理 ...</p>
-<p>// 4. DAQ 触发逻辑 (物理符合触发 OR 时钟触发)
-bool Trig_Phys = (iAL &gt; Threshold) &amp;&amp; (iAR &gt; Threshold);
-bool Trig_Clock = (pid == 3);</p>
-<p>if (Trig_Phys || Trig_Clock) {
-opt-&gt;Fill(); // 只有满足触发条件才存入 Tree
-}</p></code></pre></div>
+<h3 id="4.-%E4%BB%A3%E7%A0%81%EF%BC%9A%E5%9F%BA%E4%BA%8E-1.1-%E4%BB%A3%E7%A0%81%E8%BF%9B%E8%A1%8C%E4%BF%AE%E6%94%B9">4. 代码：基于 1.1 代码进行修改</h3><h4 id="%E5%AE%9A%E4%B9%89%E6%95%B0%E5%AD%97%E5%8C%96%E5%8F%82%E6%95%B0%E4%B8%8E%E5%88%86%E6%94%AF">定义数字化参数与分支</h4><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">QDC 和 TDC　设置数字化参数并定义分支</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><code class="language-cpp">// --- 新增变量 ---&#10;Int_t iAL, iAR;  // QDC道值 (0-4095)&#10;Int_t itL, itR;  // TDC道值 (0-4095)&#10;// 复用已有 pid：0:G, 1:N, 2:LP, 3:Pedestal&#10;&#10;// --- 数字化与电子学参数 ---&#10;const Double_t ADC_Gain = 5.0;    // 增益&#10;const Double_t TDC_Gain = 25.0;   // 转换系数 (如40ps/ch)&#10;const Double_t Ped_L = 140.0, Ped_R = 130.0; // 基线&#10;const Double_t Noise = 8.5;       // 电子学噪声&#10;const Double_t Trig_Dly = 50.0;   // 延迟&#10;const Int_t    Max_ADC = 4095;    // 12-bit&#10;const Int_t    Threshold = 180;   // 触发阈值(道值)&#10;&#10;// --- Branch 映射 (省略原有部分) ---&#10;// pid 分支已在原模拟中建立，不再重复声明。&#10;opt-&gt;Branch("iAL", &amp;iAL, "iAL/I"); // ... 其余同理</code></pre></div></div></details>
+<h4 id="%E4%BA%8B%E4%BB%B6%E7%94%9F%E6%88%90-($E_n-%5Cto-E_p-%5Cto-E_%7Bee%7D$)">事件生成 ($E_n \to E_p \to E_{ee}$)</h4><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">抽样粒子种类与沉积能量</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><code class="language-cpp">// 1. 抽样生成 pid&#10;Double_t rnd = gr-&gt;Uniform();&#10;if (rnd &lt; 0.10)      pid = 3; // 空触发/时钟触发&#10;else if (rnd &lt; 0.20) pid = 2; // LP (质子)&#10;else                 pid = (gr-&gt;Uniform() &lt; 0.3) ? 0 : 1;&#10;&#10;// 2. 物理过程修改&#10;...&#10;if (pid == 2) {&#10;    Eee = gr-&gt;Gaus(50.0, 5.0);           // 此处直接指定 LP 的示意光输出分布（MeVee）&#10;}&#10;if (pid == 3) {&#10;    Eee = 0.0;                           // Pedestal 无能量&#10;}</code></pre></div></div></details>
+<h4 id="%E6%95%B0%E5%AD%97%E5%8C%96-(Digitization)-%E4%B8%8E-%E8%A7%A6%E5%8F%91%E9%80%BB%E8%BE%91-(Trigger)">数字化 (Digitization) 与 触发逻辑 (Trigger)</h4><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">幅度和时间的数字化、量程判断与触发选择</summary><div style="max-height:min(60vh,34em);overflow:auto"><div class="highlight"><pre><code class="language-cpp">...&#10;&#10;// 1. ADC: 幅度 * 增益 + 基线 + 噪声&#10;iAL = (Int_t)(AL* ADC_Gain + Ped_L + gr-&gt;Gaus(0, Noise));&#10;iAR = (Int_t)(AR * ADC_Gain + Ped_R + gr-&gt;Gaus(0, Noise));&#10;&#10;// 2. TDC: (时间 + 延迟) * 转换系数&#10;if (pid == 3) {&#10;    itL = Max_ADC; itR = Max_ADC; // 无物理信号，TDC默认溢出&#10;} else {&#10;    itL = (Int_t)((tL + Trig_Dly) * TDC_Gain );&#10;    itR = (Int_t)((tR + Trig_Dly) * TDC_Gain );&#10;}&#10;&#10;// 3. 超界截断处理&#10;if (iAL &gt; Max_ADC) iAL = Max_ADC; if (iAL &lt; 0) iAL = 0;&#10;// ... iAR, itL, itR 同理 ...&#10;&#10;// 4. DAQ 触发逻辑 (物理符合触发 OR 时钟触发)&#10;bool Trig_Phys = (iAL &gt; Threshold) &amp;&amp; (iAR &gt; Threshold);&#10;bool Trig_Clock = (pid == 3);&#10;&#10;if (Trig_Phys || Trig_Clock) {&#10;    opt-&gt;Fill(); // 只有满足触发条件才存入 Tree&#10;}</code></pre></div></div></details>
 <h3>道值、量程与状态</h3><p>12-bit ADC 有 4096 个码。理想 0–4 V 量程的步距为 \(4/4096\) V，约 0.977 mV；码间距不是完整的仪器精度。Pedestal 是无物理信号时的基线分布，均值为 pedestal offset、宽度反映噪声，增加 offset 不保证所有噪声样本都为正。</p><p>本例约定超量程信号饱和到最大码；真实 ADC/TDC 对 overflow、无命中和无效时间的编码应查对应模块。TDC 的符号和有效区间还取决于 common-start/common-stop 等读出方式。</p>
 </div>
 </div>
@@ -7963,7 +7915,7 @@ opt-&gt;Fill(); // 只有满足触发条件才存入 Tree
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">比较取道中心和道内随机抽样的结果</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -7989,7 +7941,7 @@ opt-&gt;Fill(); // 只有满足触发条件才存入 Tree
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>

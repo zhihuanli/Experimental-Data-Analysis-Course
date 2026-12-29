@@ -7872,23 +7872,7 @@ $^{10}\mathrm{Be}$ 激发能为 $0$ 和 $3.368$ MeV；$^{14}\mathrm C$ 则按不
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<div class="jp-Mermaid"><pre class="mermaid">
-flowchart LR
-    A["¹⁴C* → α + ¹⁰Be*"]
-
-<pre><code>A --&amp;gt; B["¹⁰Be(gs)&lt;br/&gt;Ex = 0 MeV&lt;br/&gt;50%"]
-A --&amp;gt; C["¹⁰Be*(3.368 MeV)&lt;br/&gt;50%"]
-
-B --&amp;gt; B1["Ex(¹⁴C) = 14.9 MeV&lt;br/&gt;Γ = 0.10 MeV&lt;br/&gt;BR = 0.25"]
-B --&amp;gt; B2["Ex(¹⁴C) = 15.6 MeV&lt;br/&gt;Γ = 0.18 MeV&lt;br/&gt;BR = 0.50"]
-B --&amp;gt; B3["Ex(¹⁴C) = 16.4 MeV&lt;br/&gt;Γ = 0.14 MeV&lt;br/&gt;BR = 0.25"]
-
-C --&amp;gt; C1["Ex(¹⁴C) = 17.3 MeV&lt;br/&gt;Γ = 0.12 MeV&lt;br/&gt;BR = 0.50"]
-C --&amp;gt; C2["Ex(¹⁴C) = 18.5 MeV&lt;br/&gt;Γ = 0.08 MeV&lt;br/&gt;BR = 0.50"]
-
-C --&amp;gt; G["¹⁰Be*(3.368 MeV) → ¹⁰Be(gs) + γ"]
-G --&amp;gt; G1["&lt;br/&gt;Eγ ≈ 3.368 MeV（ ¹⁰Be* 静止系）"]</code></pre>
-<p></p></pre></div>
+<div class="jp-Mermaid"><pre class="mermaid">&#10;flowchart LR&#10;    A["¹⁴C* → α + ¹⁰Be*"]&#10;&#10;    A --&gt; B["¹⁰Be(gs)&lt;br/&gt;Ex = 0 MeV&lt;br/&gt;50%"]&#10;    A --&gt; C["¹⁰Be*(3.368 MeV)&lt;br/&gt;50%"]&#10;&#10;    B --&gt; B1["Ex(¹⁴C) = 14.9 MeV&lt;br/&gt;Γ = 0.10 MeV&lt;br/&gt;BR = 0.25"]&#10;    B --&gt; B2["Ex(¹⁴C) = 15.6 MeV&lt;br/&gt;Γ = 0.18 MeV&lt;br/&gt;BR = 0.50"]&#10;    B --&gt; B3["Ex(¹⁴C) = 16.4 MeV&lt;br/&gt;Γ = 0.14 MeV&lt;br/&gt;BR = 0.25"]&#10;&#10;    C --&gt; C1["Ex(¹⁴C) = 17.3 MeV&lt;br/&gt;Γ = 0.12 MeV&lt;br/&gt;BR = 0.50"]&#10;    C --&gt; C2["Ex(¹⁴C) = 18.5 MeV&lt;br/&gt;Γ = 0.08 MeV&lt;br/&gt;BR = 0.50"]&#10;&#10;    C --&gt; G["¹⁰Be*(3.368 MeV) → ¹⁰Be(gs) + γ"]&#10;    G --&gt; G1["&lt;br/&gt;Eγ ≈ 3.368 MeV（ ¹⁰Be* 静止系）"]&#10;</pre></div>
 </div>
 </div>
 </div>
@@ -7977,7 +7961,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=4ff77df0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">定义 ¹⁴C 能级和 ¹⁰Be 衰变分支的数据结构</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8018,9 +8002,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=156df150">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">getMass　从质量表读取指定核素的质量</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8050,9 +8034,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=7f3ca1a0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SelectIndex　按给定权重抽取分支</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8078,9 +8062,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=cb17f92e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">SampleBreitWigner　按共振线形抽样</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8101,9 +8085,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=fa455354">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">eRes　模拟动能测量的展宽</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8136,9 +8120,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=8c6793e7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">angleRes　模拟出射方向的测量误差</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8169,9 +8153,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9797ea1b">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">FillChargedParticle　记录带电粒子的动能和角度</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8197,9 +8181,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=3e7c22b7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">ResetEvent　重置各粒子的记录</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8228,9 +8212,9 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=07946ec4">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">BuildDecayTable　设置分支比、能级与宽度</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8262,7 +8246,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00c6ef87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8274,7 +8258,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e4a97ae6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">初始化束流、反应质量和分支抽样参数</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8321,7 +8305,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79eec8d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8333,7 +8317,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=bf7febe7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">创建输出树并定义动能、角度和权重分支</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8389,7 +8373,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 </div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d32bbf6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8401,7 +8385,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e3d8210">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">逐事例模拟 H 靶和 C 靶反应、衰变及探测器响应</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8529,7 +8513,7 @@ $$\delta\theta,\delta\phi\sim U(-\Delta/2,\Delta/2),\qquad\Delta=1^\circ.$$
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8646,7 +8630,7 @@ Simulation finished: C14_CHn_He4Be10x.root
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=918e68a7">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">对比 H 靶与 C 靶的动能和极角分布</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8700,7 +8684,7 @@ Simulation finished: C14_CHn_He4Be10x.root
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8757,7 +8741,7 @@ Core.unzipJSON(935392,'WkwIKDcE4EUOeAHsvWl3HEeSpvtXdNjzEZU39wX4JFFSq+5o4dFSIltTo
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23ada8c6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">画出不同粒子对的动能关联</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8797,7 +8781,7 @@ Core.unzipJSON(935392,'WkwIKDcE4EUOeAHsvWl3HEeSpvtXdNjzEZU39wX4JFFSq+5o4dFSIltTo
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8854,7 +8838,7 @@ Core.unzipJSON(1192100,'WkwI/jEFpDASeAHsnWtzHEd2pv+KAusP6wgMoi/VN+ATRYmjWVOXECmL
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d4ce9e55">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">画出不同粒子对的极角关联</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8894,7 +8878,7 @@ Core.unzipJSON(1192100,'WkwI/jEFpDASeAHsnWtzHEd2pv+KAusP6wgMoi/VN+ATRYmjWVOXECmL
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>
@@ -8951,7 +8935,7 @@ Core.unzipJSON(796892,'WkwI9EED3CgMeAHsvWtzXMeRp/9VFJx5sRNBI9D3buIVdRv5v7Sk0GVED
 </div>
 </div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3c5fc58">
-<div class="jp-Cell-inputWrapper" tabindex="0">
+<details class="lecture-code" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">核对输入能级、衰变分支与 γ 能谱</summary><div class="jp-Cell-inputWrapper" style="max-height:min(60vh,34em);overflow:auto" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
@@ -8985,7 +8969,7 @@ Core.unzipJSON(796892,'WkwI9EED3CgMeAHsvWtzXMeRp/9VFJx5sRNBI9D3buIVdRv5v7Sk0GVED
 </div>
 </div>
 </div>
-</div>
+</div></details>
 <div class="jp-Cell-outputWrapper">
 <div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
 </div>

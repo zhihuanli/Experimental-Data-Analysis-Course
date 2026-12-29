@@ -7830,51 +7830,7 @@ a.anchor-link {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2>2. 主程序：参数、文件、分析调用</h2><p><code>argc</code> 是参数个数，<code>argv[1]</code> 是 run 号。没有提供目录时，输入在章目录，输出在本例程序目录。下面代码与实际 main.cpp 一致；读取失败时返回非零值，供批处理脚本判断。</p><pre><code class="language-cpp">#include &lt;TFile.h&gt;
-#include &lt;TTree.h&gt;
-#include &lt;TString.h&gt;
-#include &lt;cstdlib&gt;
-#include &lt;iostream&gt;
-#include "tracking.h"
-
-<p>int main(int argc, char** argv) {
-if (argc!=2 &amp;&amp; argc!=4) {
-std::cerr &lt;&lt; "Usage: ./tracking run [input_dir output_dir]\n";
-return 1;
-}
-char* end = nullptr;
-long parsed = std::strtol(argv[1], &amp;end, 10);
-if (end==argv[1] || <em>end!='\0' || parsed&lt;0 || parsed&gt;999999) {
-std::cerr &lt;&lt; "Invalid run number: " &lt;&lt; argv[1] &lt;&lt; '\n';
-return 1;
-}
-int run = int(parsed);
-const char</em> inputDir = argc==4 ? argv[2] : "../..";
-const char* outputDir = argc==4 ? argv[3] : ".";
-TString inputName = Form("%s/f8ppac%03d.root",inputDir,run);
-TString outputName = Form("%s/out%03d.root",outputDir,run);
-TFile* input = TFile::Open(inputName);
-if (!input || input-&gt;IsZombie()) {
-std::cerr &lt;&lt; "Cannot open " &lt;&lt; inputName &lt;&lt; '\n';
-delete input;
-return 1;
-}
-TTree* tin = input-&gt;Get&lt;TTree&gt;("tree");
-if (!tin) {
-std::cerr &lt;&lt; "Missing tree in " &lt;&lt; inputName &lt;&lt; '\n';
-delete input;
-return 1;
-}
-TFile output(outputName,"RECREATE");
-if (output.IsZombie()) return 1;
-TTree* tout = new TTree("tree","PPAC tracking");
-{
-tracking analysis(tin);
-analysis.Loop(tout);</p>
-<pre><code>    std::cout &amp;lt;&amp;lt; "Input=" &amp;lt;&amp;lt; tin-&amp;gt;GetEntries() &amp;lt;&amp;lt; ", output=" &amp;lt;&amp;lt; tout-&amp;gt;GetEntries() &amp;lt;&amp;lt; '\n';
-    output.Write();
-} // MakeClass 基类析构时释放输入文件；不再重复 delete input。
-return 0;</code></pre>
+<h2>2. 主程序：参数、文件、分析调用</h2><p><code>argc</code> 是参数个数，<code>argv[1]</code> 是 run 号。没有提供目录时，输入在章目录，输出在本例程序目录。下面代码与实际 main.cpp 一致；读取失败时返回非零值，供批处理脚本判断。</p><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">main.cpp　读取运行参数并调用 tracking</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">#include &lt;TFile.h&gt;&#10;#include &lt;TTree.h&gt;&#10;#include &lt;TString.h&gt;&#10;#include &lt;cstdlib&gt;&#10;#include &lt;iostream&gt;&#10;#include "tracking.h"&#10;&#10;int main(int argc, char** argv) {&#10;    if (argc!=2 &amp;&amp; argc!=4) {&#10;        std::cerr &lt;&lt; "Usage: ./tracking run [input_dir output_dir]\n";&#10;        return 1;&#10;    }&#10;    char* end = nullptr;&#10;    long parsed = std::strtol(argv[1], &amp;end, 10);&#10;    if (end==argv[1] || *end!='\0' || parsed&lt;0 || parsed&gt;999999) {&#10;        std::cerr &lt;&lt; "Invalid run number: " &lt;&lt; argv[1] &lt;&lt; '\n';&#10;        return 1;&#10;    }&#10;    int run = int(parsed);&#10;    const char* inputDir = argc==4 ? argv[2] : "../..";&#10;    const char* outputDir = argc==4 ? argv[3] : ".";&#10;    TString inputName = Form("%s/f8ppac%03d.root",inputDir,run);&#10;    TString outputName = Form("%s/out%03d.root",outputDir,run);&#10;    TFile* input = TFile::Open(inputName);&#10;    if (!input || input-&gt;IsZombie()) {&#10;        std::cerr &lt;&lt; "Cannot open " &lt;&lt; inputName &lt;&lt; '\n';&#10;        delete input;&#10;        return 1;&#10;    }&#10;    TTree* tin = input-&gt;Get&lt;TTree&gt;("tree");&#10;    if (!tin) {&#10;        std::cerr &lt;&lt; "Missing tree in " &lt;&lt; inputName &lt;&lt; '\n';&#10;        delete input;&#10;        return 1;&#10;    }&#10;    TFile output(outputName,"RECREATE");&#10;    if (output.IsZombie()) return 1;&#10;    TTree* tout = new TTree("tree","PPAC tracking");&#10;    {&#10;        tracking analysis(tin);&#10;        analysis.Loop(tout);&#10;&#10;        std::cout &lt;&lt; "Input=" &lt;&lt; tin-&gt;GetEntries() &lt;&lt; ", output=" &lt;&lt; tout-&gt;GetEntries() &lt;&lt; '\n';&#10;        output.Write();&#10;    } // MakeClass 基类析构时释放输入文件；不再重复 delete input。&#10;    return 0;&#10;}</code></pre></div></details>
 <p>}</p></code></pre>
 </div>
 </div>
@@ -7904,18 +7860,7 @@ void tracking::Loop(TTree *out) {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2>3. Makefile：编译与链接</h2><pre><code class="language-cpp">CXX = c++
-CPPFLAGS = -Iinclude $(shell root-config --cflags)
-CXXFLAGS = -O2 -Wall
-LDLIBS = $(shell root-config --libs)
-SOURCES = main.cpp $(wildcard src/*.cpp src/*.C)
-HEADERS = $(wildcard include/*.h)
-
-<p>all: tracking</p>
-<p>tracking: $(SOURCES) $(HEADERS)
-$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDLIBS) -o $@</p>
-<p>clean:
-rm -f tracking</p></code></pre><p><code>root-config --cflags</code> 提供 ROOT 头文件及编译选项，<code>--libs</code> 提供链接库。包含头文件解决声明问题，链接解决函数实现问题，两者不能互相替代。修改源码后重新执行 <code>make</code>；编译失败先看第一条 error。</p><p><code>CXX</code> 选择编译器，<code>CPPFLAGS</code> 包含头文件路径，<code>CXXFLAGS</code> 放优化与警告选项，<code>LDLIBS</code> 放链接库。<code>$(wildcard src/<em>.cpp src/</em>.C)</code> 收集源文件；<code>$@</code> 表示当前目标 tracking。<code>-Iinclude</code> 使源码可以直接写 <code>#include "tracking.h"</code>。</p>
+<h2>3. Makefile：编译与链接</h2><details class="lecture-source" style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">Makefile　编译并链接 tracking</summary><div style="max-height:min(60vh,34em);overflow:auto"><pre><code class="language-cpp">CXX = c++&#10;CPPFLAGS = -Iinclude $(shell root-config --cflags)&#10;CXXFLAGS = -O2 -Wall&#10;LDLIBS = $(shell root-config --libs)&#10;SOURCES = main.cpp $(wildcard src/*.cpp src/*.C)&#10;HEADERS = $(wildcard include/*.h)&#10;&#10;all: tracking&#10;&#10;tracking: $(SOURCES) $(HEADERS)&#10;&#9;$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(SOURCES) $(LDLIBS) -o $@&#10;&#10;clean:&#10;&#9;rm -f tracking</code></pre></div></details><p><code>root-config --cflags</code> 提供 ROOT 头文件及编译选项，<code>--libs</code> 提供链接库。包含头文件解决声明问题，链接解决函数实现问题，两者不能互相替代。修改源码后重新执行 <code>make</code>；编译失败先看第一条 error。</p><p><code>CXX</code> 选择编译器，<code>CPPFLAGS</code> 包含头文件路径，<code>CXXFLAGS</code> 放优化与警告选项，<code>LDLIBS</code> 放链接库。<code>$(wildcard src/<em>.cpp src/</em>.C)</code> 收集源文件；<code>$@</code> 表示当前目标 tracking。<code>-Iinclude</code> 使源码可以直接写 <code>#include "tracking.h"</code>。</p>
 <p>make 根据依赖文件的修改时间决定是否重新编译。规则下面的命令以 Tab 开头。库参数放在对象或源文件之后，避免部分链接器按顺序解析时遗漏符号。</p>
 <h4>常见编译问题</h4><p>“未声明”通常先检查头文件和命名空间，例如包含 <code>&lt;iostream&gt;</code> 并写 <code>std::cout</code>；“undefined reference”则检查是否编译了函数实现、是否链接了所需 ROOT 库。先修正第一条实质错误，再重新编译，后续报错可能只是它引出的连锁结果。</p>
 </div>

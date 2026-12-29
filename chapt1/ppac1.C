@@ -46,8 +46,8 @@ void ppac::Loop()
      bool by = tyu>0 && tyd>0 && tyu<4900 && tyd<4900;
      bool ba = ta<600 && ta>250;
 
-     x =- 5000;
-     y =- 5000;
+     x = -5000;
+     y = -5000;
      if(bx && by && ba) {
          x = txr - txl;
          y = tyu - tyd;
