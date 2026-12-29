@@ -13378,11 +13378,13 @@ Core.unzipJSON(128444,'WkwIoZUAvPUBeAHsvWuzXEeVrvtXOhz7o1CsVauu0idz2/Q5NBBAb+xNd
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="assignment">作业</h2>
-<ol><li>在 L1、L2 中比较“强条优先”和“先合并相邻条”。统计分类发生变化的事例，并展示两个具体条目的强条差与求和差。</li>
-<li>对 DSSD2 比较先加原两面总和门与按 A、B、C、D 顺序重建的结果。在 B1 至 B4 中分别统计只有一个差值进入橙色复查区的事例，借相邻层位置检验可能的漏计。</li>
-<li>在 3X3Y 的六种排列之外加入 E2 的两粒子假设。对 2X3Y 区分 E3 的共享和共条。逐条目记录唯一解、多解和无解，保留所有成员条号、幅度、差值及原始编号。</li></ol>
-<p>另建 ROOT 文件保存每层 <code>hit,e[hit],x[hit],y[hit]</code>、候选数及各套位置。对无法分辨的组合保留多解状态。保留原始和参考文件。</p>
+<h2 id="assignment">作业　单层粒子重建与位置多解</h2>
+<ol>
+<li><strong>L1、L2　弱邻条。</strong> 固定 <code>data/strip_arrays_16C.root</code> 的选样条件，比较强条优先和先合并相邻条两种方法。分别统计分类改变的事例数，选两个事例列出强条差和求和差。</li>
+<li><strong>A 至 D　匹配顺序。</strong> 用 <code>cal_16C.root</code> 中的 DSSD2 事例，比较预先施加两面总和门与直接按 A、B、C、D 顺序重建的结果。分别统计 B1 至 B4 中只有一个差值落入橙色复查区的事例，用相邻层的位置检查弱条漏计。</li>
+<li><strong>E2、E3　位置多解。</strong> 对 3X3Y 检验六种单条排列及 E2 的两粒子假设。对 2X3Y 检验 E3 的共享与共条假设。用相邻层位置区分，无法排除的解全部保留。</li>
+</ol>
+<p>另存 ROOT 文件。逐事例保留输入条目号、各层的候选解数和无解、唯一解或多解标记。每套解分别记录 <code>hit, e[hit], x[hit], y[hit]</code>、成员条号、幅度和匹配差值。同一事例只计一次。</p>
 </div>
 </div>
 </div>

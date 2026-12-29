@@ -8808,7 +8808,7 @@ Core.unzipJSON(68067,'WkwIyWEA4wkBeAHtnVtzHMeVrf8KAzEPkgeC+34B4jxQlDXyGVpSiPKIHN
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2>4. TTree 的逐事件读取与二次存储</h2><p><code>SetBranchAddress</code> 将已有分支绑定到同类型变量；<code>GetEntry(i)</code> 读取第 i 个事件的活动分支。需要只读部分分支时，再用 <code>SetBranchStatus</code> 设置。</p><h3>示例：Analyze.C</h3><p>把前面拟合得到的 WL、WR 和 TOF offset 传给事件循环。这里的几何与增益取模拟设定，作业中再从数据确定。CloneTree(0) 先复制结构，Fill 时同时保存原量和新增物理量。</p><pre><code class="language-cpp">#include &lt;TFile.h&gt;
+<h2>4. TTree 的逐事件读取与二次存储</h2><p><code>SetBranchAddress</code> 将已有分支绑定到同类型变量；<code>GetEntry(i)</code> 读取第 i 个事件的活动分支。需要只读部分分支时，再用 <code>SetBranchStatus</code> 设置。</p><h3>示例：Analyze.C</h3><p>把前面拟合得到的 WL、WR 和 TOF offset 传给事件循环。这里的几何与增益取模拟设定，作业中再从数据确定。CloneTree(0) 先复制结构，Fill 时同时保存原量和新增物理量。</p><details style="margin:.5em 0"><summary style="cursor:pointer;color:#155381;background:#eff5fa;padding:.35em .7em;border-radius:4px">展开 Analyze.C 的逐事件读写示例</summary><pre><code class="language-cpp">#include &lt;TFile.h&gt;
 #include &lt;TTree.h&gt;
 #include &lt;cmath&gt;
 #include &lt;iostream&gt;
@@ -8841,21 +8841,12 @@ for (entry=0; entry&amp;lt;tin-&amp;gt;GetEntries(); ++entry) {
 }
 std::cout &amp;lt;&amp;lt; "Input=" &amp;lt;&amp;lt; tin-&amp;gt;GetEntries() &amp;lt;&amp;lt; ", output=" &amp;lt;&amp;lt; tout-&amp;gt;GetEntries() &amp;lt;&amp;lt; '\n';
 tout-&amp;gt;Write();</code></pre>
-<p>}</p></code></pre><p>载入后调用 <code>Analyze(WL, WR, mean)</code>。原始输入不修改，结果另存为 calibrated.root。</p>
+<p>}</p></code></pre></details><p>载入后调用 <code>Analyze(WL, WR, mean)</code>。原始输入不修改，结果另存为 calibrated.root。</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee532faa">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="assignment">作业</h2><ol><li>在 TOF—幅度图上选择 gamma 和中子区域，保存并应用 TCutG，不使用 pid 作分析条件。</li><li>比较多个位置切片的 walk 系数及误差，修正两端时间。用探测器边缘确定位置刻度，与模拟设定比较。</li><li>从两端幅度比求增益比与衰减长度，比较时间差位置和电荷比位置。改变相对电荷分辨，观察两种位置估计的变化。</li><li>用 gamma 峰完成 TOF 绝对刻度。按估计路径归一到 1 m，再由 \(\beta=d/(ct)\)、\(E_n=(1/\sqrt{1-\beta^2}-1)m_nc^2\) 求中子动能，与真值比较。将原始量和新增的时间、位置、TOF、能量逐事件保存到新树中。</li></ol><p>重建时只使用测量量；真值用于最后核验。几何路径的单位为 m，时间为 ns，能量为 MeV。</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26">
+<div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8882,6 +8873,22 @@ tout-&amp;gt;Write();</code></pre>
 </div>
 </div>
 </div>
-</main>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee532faa">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="assignment">作业　双端时间刻度、位置与中子能量重建</h2>
+<p>读取 <code>tree_hw_demo.root</code> 中的 <code>AL</code>、<code>AR</code>、<code>tL</code>、<code>tR</code>。选样和重建只用测量量，不用 <code>pid</code>。</p>
+<ol>
+<li>在 <code>sqrt(AL*AR):tL+tR</code> 图上应用自画的 <code>cut_gamma</code>，另画并保存中子门。在 γ 带的多个位置切片上拟合两端的时间游走系数，比较拟合值及其误差，再修正两端时间。</li>
+<li>用探测器两端的位置刻度时间差，求出位置 $x_t$。由两端幅度比与位置的关系求增益比、衰减长度和电荷比位置 $x_q$。改变模拟中的相对电荷分辨，比较两种位置重建的偏差和展宽。</li>
+<li>用 γ 峰刻度飞行时间 $t$。按重建路径 $d$ 给出归一到 1 m 的飞行时间 $t_{1\,\mathrm{m}}=t(1\,\mathrm{m})/d$。在中子门内，由 $\beta=d/(ct)$ 求速度，在 $0&lt;\beta&lt;1$ 时计算 $E_n=m_nc^2[(1-\beta^2)^{-1/2}-1]$。</li>
+<li>另存事件树，保留原始量、条目号、修正时间、位置、飞行时间和中子动能。长度用 m，时间用 ns，能量用 MeV。最后用模拟设定和真值核验结果。</li>
+</ol>
+</div>
+</div>
+</div>
+</div></main>
 </body>
 </html>

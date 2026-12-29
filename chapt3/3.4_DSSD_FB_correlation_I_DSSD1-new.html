@@ -8466,7 +8466,14 @@ Core.unzipJSON(32789,'WkwIQS8AFYAAeAHtnQtzHMeRoP8KA7GxcQ+YMf2Y7mnM3kVQlGTpjpIYor
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="assignment">作业　逐事例保存像素候选</h2><p>对三层 DSSD，参照上述邻条条件和二维主条带，保存可用于相对刻度的 x-y 候选组合。先在单击样本上观察主条带，再决定多击样本可采用的范围。</p><p>图形门由自己沿主带圈定。输出记录 <code>source_entry</code>、<code>ix</code>、<code>iy</code>、<code>xe</code>、<code>ye</code>。一个输入事例可以产生多个候选组合，所以不要把输出行数当成粒子数。<code>TCutG::IsInside(x,y)</code> 的参数顺序对应作图的横、纵轴。</p><p>沿用 1.2 的输入、输出树。以下循环展示全片扫描，中心条下限取 200，二维范围由所画的门决定。它与上面固定一个像素的演示分开使用。</p><details style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:.94em;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">在两面枚举局部孤立的条，按图形门保存候选</summary><pre style="box-sizing:border-box;max-width:100%;overflow:auto;white-space:pre;line-height:1.55"><code class="language-cpp">// 在输入的每个事例中，枚举满足局部条件的 X、Y 条。
+<h2 id="assignment">作业　逐事例保存像素候选</h2>
+<ol>
+<li>读取 <code>data/data_16C.root</code>。在两面各一条的样本中，分别画出三层 DSSD 的正反面幅度关联图，自行沿主带画门。检查这些门在多条信号中的适用范围。</li>
+<li>逐事例枚举满足邻条条件的 X、Y 组合。用 <code>Draw("X:Y")</code> 画门时，横轴为 Y，纵轴为 X，判选顺序为 <code>IsInside(Y,X)</code>。</li>
+<li>每个通过的组合保存一行，记录输入条目号 <code>source_entry</code>、物理条号 <code>ix, iy</code> 和原始幅度 <code>xe, ye</code>。三层分别另存为 <code>d1xy.root</code>、<code>d2xy.root</code>、<code>d3xy.root</code>，保留 <code>data/</code> 中的参考文件。一个事例可以产生多行候选。</li>
+</ol>
+<p>以下以 DSSD1 为例，中心条幅度至少为 200，两侧存在的相邻条幅度均小于 50。</p>
+<details style="max-width:100%;margin:.35em 0"><summary style="display:list-item;list-style-position:inside;cursor:pointer;color:#155381;background:#eff5fa;font-size:.94em;font-weight:500;line-height:1.55;padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere">在两面枚举局部孤立的条，按图形门保存候选</summary><pre style="box-sizing:border-box;max-width:100%;overflow:auto;white-space:pre;line-height:1.55"><code class="language-cpp">// 在输入的每个事例中，枚举满足局部条件的 X、Y 条。
 for(int i=0;i&lt;32;++i) {
     if(d1x[i]&lt;200) continue;
     if(i&gt;0 &amp;&amp; d1x[i-1]&gt;=50) continue;
@@ -8481,7 +8488,7 @@ for(int i=0;i&lt;32;++i) {
         source_entry=jentry;
         tout-&gt;Fill();
     }
-}</code></pre></details><p>另存分析输出，不覆盖提供的原始数据。下面的 <code>data/d1xy.root</code> 是供 3.5 使用的参考候选文件。</p>
+}</code></pre></details>
 </div>
 </div>
 </div>

@@ -9934,7 +9934,12 @@ Core.unzipJSON(22344,'WkwIjR8ASFcAeAHlnA2TE0eShv8KMbHhWEfMzqml7la3tHcRGMziOwyEwW
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="assignment">作业</h3><p>选择 $^{210}$Ra 的 α 能量区域，比较同一 pixel 与相邻 pixel 的关联时间谱，确定位置条件并提取半衰期。分别用远正时间区和负时间区估计本底，比较结果并给出半衰期及其误差。</p>
+<h3 id="assignment">作业　$^{210}$Ra 的注入与衰变关联</h3>
+<ol>
+<li>从 <code>sort1.root</code> 选取注入事例（<code>me&gt;0</code>）与衰变候选（<code>me&lt;0</code>）。按注入事例写入 <code>decay.root</code>。保存注入位置 <code>hx, hy</code>，以及各候选的 <code>bx, by, be</code> 和 <code>decaytime</code>（候选时间减注入时间，单位 ms，保留负值）。</li>
+<li>在 α 能谱上自行选择 $^{210}$Ra 的能量门。分别画出同一像素、共边相邻像素和对角相邻像素的关联时间谱，据此确定位置条件。</li>
+<li>固定信号区和位置条件，分别用远正时间区和负时间区估计随机本底。检查远正时间区是否仍含衰变信号。比较两次拟合的半衰期及其不确定度，计入本底估计的影响。</li>
+</ol>
 </div>
 </div>
 </div>

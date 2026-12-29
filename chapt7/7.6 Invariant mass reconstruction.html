@@ -8280,8 +8280,12 @@ Correct branch fraction = 0.998855
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%E4%BD%9C%E4%B8%9A%EF%BC%9A%E5%88%A9%E7%94%A8-$Q_3$-%E6%9D%A1%E4%BB%B6%E9%87%8D%E5%BB%BA-H-%E9%9D%B6%E4%B8%89%E4%BD%93%E6%B5%8B%E9%87%8F%E4%B8%8B%E7%9A%84%E4%B8%8D%E5%8F%98%E8%B4%A8%E9%87%8F%E8%B0%B1">作业：利用 $Q_3$ 条件重建 H 靶三体测量下的不变质量谱</h2><p>在 4.5 节中，已经利用三体动量守恒方法重建了 H 靶反应的 $Q_3$ 谱。下面进一步以此为基础，完成 <strong>H 靶三体全末态测量条件下的不变质量谱重建</strong>。</p>
-<p>选出模拟 H 靶样本作为已知反应道的练习，使用三个带电粒子构造 Q3。根据 Q3 选择基态与 3.368 MeV 分支，按本节相同近似重建母核激发能；将结果与两体方法及同一选中样本的真值比较。关注分支重叠、峰位和宽度，不要求两种方法的峰宽必然按固定次序排列。</p>
+<h2 id="assignment"><span id="%E4%BD%9C%E4%B8%9A%EF%BC%9A%E5%88%A9%E7%94%A8-$Q_3$-%E6%9D%A1%E4%BB%B6%E9%87%8D%E5%BB%BA-H-%E9%9D%B6%E4%B8%89%E4%BD%93%E6%B5%8B%E9%87%8F%E4%B8%8B%E7%9A%84%E4%B8%8D%E5%8F%98%E8%B4%A8%E9%87%8F%E8%B0%B1"></span>作业　用三体 $Q_3$ 门重建 H 靶反应的不变质量谱</h2>
+<ol>
+<li>在 <code>C14_CHn_He4Be10x.root</code> 中取 <code>processID==1</code> 的 H 靶模拟事例。用 α、$^{10}\mathrm{Be}$ 和反冲质子的测量动量重建入射动能，计算 $Q_3$。各谱按 <code>weight_total</code> 加权。</li>
+<li>根据 $Q_3$ 谱分别选取 $^{10}\mathrm{Be}$ 基态和 3.368 MeV 激发态分支。沿用本节的未测 γ 反冲近似，由 α 和 $^{10}\mathrm{Be}$ 的四动量重建 $^{14}\mathrm{C}$ 激发能。反冲质子只参与 $Q_3$ 的计算。</li>
+<li>比较 $Q_3$ 与 $Q_2$ 选支所得的激发能谱，检查分支重叠、峰位及峰宽。每种选法都用同一批入选事例的 <code>exC14</code> 作对照，<code>exBe10</code> 仅用于核验分支。</li>
+</ol>
 </div>
 </div>
 </div>

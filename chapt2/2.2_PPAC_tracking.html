@@ -9201,33 +9201,21 @@ xy read efficiency=0.868683, boundary-cut survival=1, selected efficiency=0.8686
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="assignment">作业</h2><h3 id="Task-A:-%E7%89%A9%E7%90%86%E9%9D%B6%E7%82%B9%E5%A4%96%E6%8E%A8%E4%B8%8E%E9%87%8D%E5%BB%BA%E4%BF%A1%E6%81%AF%E8%AE%B0%E5%BD%95">Task A: 物理靶点外推与重建信息记录</h3><p>示例代码演示了固定的 3 层探测器（1A, 2A, 3）拟合。但在实际物理分析中，为了最大化统计量，我们需要利用 <code>F8PPAC1a, 1b, 2a, 2b, 3</code> 这 <strong>5 层</strong> 的所有有效位置信息，进行<strong>动态径迹重建</strong>。</p>
-<p>修改示例代码：</p>
-<h4 id="1.-%E5%BE%84%E8%BF%B9%E6%8B%9F%E5%90%88%E4%B8%8E%E7%8A%B6%E6%80%81%E8%AE%B0%E5%BD%95">1. 径迹拟合与状态记录</h4><ul>
-<li><strong>筛选有效点：</strong> 对每一个事件，逐一检查 5 层 PPAC 是否给出了有效的位置坐标（排除 -999 或越界噪声）。</li>
-<li><strong>状态记录：</strong> 引入变量 <code>Ndet_x</code> 和 <code>Ndet_y</code> 记录实际参与 $X$ 和 $Y$ 平面拟合的探测器层数（需满足 $N \ge 2$ 才可拟合）；引入数组 <code>DetHitX[5], DetHitY[5]</code> 记录具体是哪几层参与了拟合（1代表参与，0代表未参与）。</li>
-</ul>
-<h4 id="2.-%E9%9D%B6%E4%BD%8D%E5%9D%90%E6%A0%87">2. 靶位坐标</h4><ul>
-<li><p>实验中，物理靶并非垂直放置，而是<strong>朝向望远镜倾斜了 $45^\circ$</strong>（靶的平面方程x+z=0 ）。</p>
-</li>
-<li><p><strong>求解靶上坐标：</strong> 请将空间直线方程 $x = f_x(z)$ 和 $y = f_y(z)$ 与倾斜的靶平面方程联立，解出束流打在靶面上的真实三维交点坐标 <code>targetX, targetY, targetZ</code>。</p>
-</li>
-<li><p>计算出靶上交点坐标的物理误差 ，以及束流入射方向的投影角误差 。</p>
-</li>
-<li><p>将上述所有拟合卡方值与 NDF（<code>NDF&gt;0 时另存 chi2/ndf</code>）、残差（Residual）、交点坐标及物理误差作为新 Branch 存入 TTree。</p>
-</li>
-</ul>
-<h4 id="3.-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">3. 数据分析</h4><ol>
-<li><strong>靶区接受度：</strong> 在 <code>beamTrig</code>（束流触发）条件下，统计“重建的束流打在给定物理靶尺寸范围内”的事件数比例（说明分母采用全部束流触发，还是成功重建的束流触发；两者分别还包含或不包含重建损失）。</li>
-<li>分别画出不同策略下的事件在靶位上的位置以及入射方向的投影角分布，以及各项的误差分布。</li>
-</ol>
-<h3 id="Task-B:-PPAC-%E6%8E%A2%E6%B5%8B%E6%95%88%E7%8E%87%E7%9A%84%E5%A4%9A%E9%87%8D%E9%AA%8C%E8%AF%81">Task B: PPAC 探测效率的多重验证</h3><p>计算位于最上游的 <code>PPAC1a</code> 和最下游的 <code>PPAC3</code> 的 $x$ 效率、$y$ 效率以及 $(x,y)$ 二维联合效率。</p>
-<p>要求进行<strong>交叉验证</strong>：</p>
+<h2 id="assignment">作业　五层 PPAC 的径迹重建与效率测量</h2>
+<p>读取 <code>f8ppac001.root</code>。<code>PPACF8</code> 的第一维依次对应 1A、1B、2A、2B、3，第二维依次为 $x,y,z_x,z_y$ 和阳极信号。</p>
+<h3 id="Task-A:-%E7%89%A9%E7%90%86%E9%9D%B6%E7%82%B9%E5%A4%96%E6%8E%A8%E4%B8%8E%E9%87%8D%E5%BB%BA%E4%BF%A1%E6%81%AF%E8%AE%B0%E5%BD%95">A　径迹拟合与靶面交点</h3>
+<h4 id="1.-%E5%BE%84%E8%BF%B9%E6%8B%9F%E5%90%88%E4%B8%8E%E7%8A%B6%E6%80%81%E8%AE%B0%E5%BD%95">1. 逐事例拟合</h4>
+<p>分别为 $x$ 和 $y$ 选取有效层，剔除缺失值 −999 及越界噪声。保存 <code>DetHitX[5]</code>、<code>DetHitY[5]</code> （参与为 1，未参与为 0）和参与层数 <code>Ndet_x</code>、<code>Ndet_y</code>。每个投影至少有两个不同的 $z$ 才拟合直线。记录残差、$\chi^2$ 和 NDF，仅在 NDF 大于零时计算 $\chi^2/\mathrm{NDF}$。</p>
+<h4 id="2.-%E9%9D%B6%E4%BD%8D%E5%9D%90%E6%A0%87">2. 外推到倾斜靶面</h4>
+<p>两个投影均可用时，求径迹与倾斜 $45^\circ$ 的靶平面 $x+z=0$ 的交点。将拟合结果、交点坐标 <code>targetX</code>、<code>targetY</code>、<code>targetZ</code>、两个投影角以及坐标和角度的传播误差另存到新树。</p>
+<h4 id="3.-%E6%95%B0%E6%8D%AE%E5%88%86%E6%9E%90">3. 比较径迹选择</h4>
+<p>在 <code>beamTrig</code> 条件下，比较固定三层和使用全部有效层时的靶点、投影角及误差分布。按给定靶尺寸统计落在靶内的比例，注明分母取全部束流触发事例还是其中成功重建的事例。</p>
+<h3 id="Task-B:-PPAC-%E6%8E%A2%E6%B5%8B%E6%95%88%E7%8E%87%E7%9A%84%E5%A4%9A%E9%87%8D%E9%AA%8C%E8%AF%81">B　1A 和 3 的探测效率</h3>
 <ol>
-<li><strong>对比效率类型：</strong> 分别计算它们的<strong>reference 样本内的响应效率</strong>（方法一：Tracking 外推作为分母）和<strong>位置读出效率</strong>（方法二：自身阳极信号作为分母）。</li>
-<li>在使用 Tracking 方法时，尝试改变“参考探测器”的组合（例如：测 PPAC3 时，分别尝试用 <code>1a+2a</code> 拟合，或用 <code>1b+2b</code> 拟合），验证在不同基准下求出的效率值是否具有自洽性；差异可能来自几何接受度、粒子组成或参考选择的偏差。</li>
+<li>从参考径迹中排除待测层。选出外推位置落在其有效区内的径迹，分别计算 $x$ 有效、$y$ 有效和两者同时有效的比例。</li>
+<li>在同一参考样本中再要求待测层阳极有信号，计算这三种位置读出效率。各项列出分子、分母。</li>
+<li>变换参考层组合。例如测量第 3 层时，分别使用 1A 与 2A、1B 与 2B。固定触发和共同的几何范围，比较所得效率及误差。</li>
 </ol>
-<p>使用两层时记录 NDF=0，不计算 χ²/NDF。对不同 reference 组合比较效率时，检查共同的几何范围和样本条件，不预先要求结果相等。</p>
 </div>
 </div>
 </div>
