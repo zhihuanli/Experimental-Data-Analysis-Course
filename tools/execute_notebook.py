@@ -67,6 +67,27 @@ for table in soup.select('.jp-MarkdownOutput table'):
     table['class']=list(dict.fromkeys(table.get('class',[])+['lecture-table']))
     if not table.find_parent(class_='lecture-table-scroll'):
         table.wrap(soup.new_tag('div',attrs={'class':'lecture-table-scroll'}))
+# Opt-in folds for long definitions and text listings. Keep plots visible.
+def fold_block(block, caption, kind):
+    fold=soup.new_tag('details',attrs={'class':'lecture-'+kind,'style':'max-width:100%;margin:.35em 0'})
+    summary=soup.new_tag('summary',style=(
+        'display:list-item;list-style-position:inside;cursor:pointer;color:#155381;'
+        'background:#eff5fa;font-size:15px;font-weight:500;line-height:1.55;'
+        'padding:.35em .7em;border-radius:4px;overflow-wrap:anywhere'))
+    summary.string=caption
+    fold.append(summary)
+    block.wrap(fold)
+    block['style']='max-height:min(60vh,34em);overflow:auto'
+
+for cell in nb.cells:
+    if cell.cell_type!='code':
+        continue
+    for key,kind,selector in [('lecture_fold','code','.jp-Cell-inputWrapper'),
+                              ('lecture_table','output','.jp-OutputArea .jp-RenderedText')]:
+        caption=cell.metadata.get(key)
+        if caption:
+            root=soup.find(id='cell-id='+cell.id)
+            fold_block(root.select_one(selector),caption,kind)
 path.write_text(str(soup))
 plots=sum('text/html' in o.get('data',{}) and 'root_plot_' in o.data['text/html']
           for c in nb.cells for o in c.get('outputs',[]))

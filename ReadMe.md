@@ -30,17 +30,19 @@
   - 2.4 [编译执行分析程序(2)](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt2/2.4_compiling_2.html)
   - 2.5 [实验数据处理过程](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt2/2.5_data_analysis_process.html)
   
-## chapter 3. DSSD 数据处理 
+## chapter 3. DSSD 数据处理
 
- - 3.1 [DSSD 能量刻度](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.1_DSSD_energy_calibration_1.html)
- - 3.2 [利用可变长数组存储数据- Hit结构](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.2_TTree_Branch_with_Dynamic_Array.html)
- - 3.3 [DSSD 相邻条关联](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.3_DSSD_interstrip_correlation.html)
- - 3.4 [DSSD 正反面关联（I）：pixel-pixel 相对刻度](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.4_DSSD_FB_correlation_I_DSSD1-new.html)
- - 3.5 [DSSD 正反面关联（II）：逐条归一](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.5_DSSD_FB_correlation_II_DSSD1-new.html)
-    -  [补充：多路径刻度与误差传播](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.5_DSSD_FB_correlation_II_DSSD1_multi-path.html)
- - 3.6 [DSSD 多击事件分析](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.6_DSSD_Multiplicity_Analysis.html)
- - 3.7 [DSSD数据分析](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.7_DSSD_data_analysis.html)
- - 3.8* [用vector存储TTree数据](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.8_TTree_Branch_with_vector.html)
+3.1–3.3 用 S4 的 α 源谱做能量刻度，检查相邻条的能量和。3.4–3.7 换用三层 DSSD 的束流数据，从两面幅度归一到单层重建，再到层间配对。3.8 回到条信号，介绍另一种存储方式。
+
+ - 3.1 [S4 双面硅条探测器的单条能量刻度](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.1_DSSD_energy_calibration_1.html)
+ - 3.2 [用可变长数组保存有效条信号](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.2_TTree_Branch_with_Dynamic_Array.html)
+ - 3.3 [相邻条的电荷共享与能量重建](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.3_DSSD_interstrip_correlation.html)
+ - 3.4 [正反面关联（I）　单个像素的相对刻度](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.4_DSSD_FB_correlation_I_DSSD1-new.html)
+ - 3.5 [正反面关联（II）　逐条归一](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.5_DSSD_FB_correlation_II_DSSD1-new.html)
+    -  [补充　多路径刻度与误差传播](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.5_DSSD_FB_correlation_II_DSSD1_multi-path.html)
+ - 3.6 [DSSD 多击事件的识别与重建](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.6_DSSD_Multiplicity_Analysis.html)
+ - 3.7 [多层 DSSD 的粒子配对与能量损失](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.7_DSSD_data_analysis.html)
+ - 3.8 [用 vector 保存和处理条信号（选读）](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt3/3.8_TTree_Branch_with_vector.html)
 
 ## chapter 4. 核反应数据处理(不变质量谱)
  - 4.1 [Relativistic Kinematics](https://zhihuanli.github.io/Experimental-Data-Analysis-Course/chapt7/Relativistic_Kinematics.html)
