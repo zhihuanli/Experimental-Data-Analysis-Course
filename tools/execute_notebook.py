@@ -62,6 +62,13 @@ if header:soup.body.insert(0,header.extract())
 if not soup.select_one('link[data-lecture-layout]'):
     link=soup.new_tag('link',rel='stylesheet',href=os.path.relpath(ROOT/'assets/css/lecture-layout.css',path.parent))
     link['data-lecture-layout']='true';soup.head.append(link)
+# The notebook theme uses table rows on phones. A block lets the output
+# scroll inside the page while preserving the native ROOT canvas dimensions.
+if path.parent.name == 'chapt3':
+    style=soup.new_tag('style')
+    style.string=('.lecture-review .jp-OutputArea-child > .jp-OutputArea-output '
+                  '{display:block; width:100%; margin-left:0; overflow-x:auto}')
+    soup.head.append(style)
 for table in soup.select('.jp-MarkdownOutput table'):
     if table.find_parent('table'):continue
     table['class']=list(dict.fromkeys(table.get('class',[])+['lecture-table']))
